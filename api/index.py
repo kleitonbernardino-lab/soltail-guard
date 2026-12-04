@@ -80,6 +80,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>SolTail Guard v2.1 — Deterministic Solana Token Forensics &amp; Verifiable AI Agent</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23060911' stroke='%2314f195' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%239945ff'/%3E%3C/svg%3E" />
 <style>
   :root {
     --bg:#060911; --panel:#0d1322; --panel2:#111a2e; --border:#1e293b;
@@ -479,7 +480,7 @@ function renderFourBlocks(payload, modeLabel) {
         <div class="kpi"><div class="lbl">DEX Reserve / Primary</div><div class="val">${fmtUsd(tok.total_reserve_usd)}</div><div class="meta">DEX: ${esc(dex.primary_dex)} | Liq/FDV: ${dex.liquidity_to_fdv_pct ?? 'N/A'}%</div></div>
         <div class="kpi"><div class="lbl">Token Standard</div><div class="val">${esc(tok.token_standard)}</div><div class="meta">${(t22.extensions || []).length} extensions | slot ${t22.slot ?? 'N/A'}</div></div>
         <div class="kpi"><div class="lbl">Program Mutability</div><div class="val" style="font-size:0.82rem;">${esc(hookSummary)}</div><div class="meta">On-chain program audit</div></div>
-        <div class="kpi"><div class="lbl">GT Score / Holders</div><div class="val">${tok.gt_score ?? 'N/A'}</div><div class="meta">Raw Top-10: ${hold.raw_top10_pct ?? 'N/A'}%${hold.confidential_opacity_degraded ? ' (OPACO)' : ''}</div></div>
+        <div class="kpi"><div class="lbl">GT Score / Holders</div><div class="val">${tok.gt_score !== null && tok.gt_score !== undefined ? Number(tok.gt_score).toFixed(2) : 'N/A'}</div><div class="meta">Raw Top-10: ${hold.raw_top10_pct !== null && hold.raw_top10_pct !== undefined ? Number(hold.raw_top10_pct).toFixed(2) : 'N/A'}%${hold.confidential_opacity_degraded ? ' (OPACO)' : ''}</div></div>
       </div>
       <div class="grid-2" style="margin-top:16px;">
         <div>
