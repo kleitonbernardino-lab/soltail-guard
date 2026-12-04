@@ -1,3 +1,5 @@
 docs/video/
 tests/
 .github/
+verifier-go/
+sdk/

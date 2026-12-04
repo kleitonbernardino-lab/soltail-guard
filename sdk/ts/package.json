@@ -1,0 +1,14 @@
+{
+  "name": "@soltail-guard/sdk",
+  "version": "2.1.0",
+  "description": "Zero-dependency TypeScript/ESM SDK, MCP Stdio Bridge, Solana Memo 32B Anchor Builder, and CoinGecko WebSocket G5 client for SolTail Guard.",
+  "type": "module",
+  "main": "./src/client.ts",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test ./test/sdk.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

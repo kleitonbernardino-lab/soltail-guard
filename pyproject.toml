@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "soltail-guard"
-version = "2.0.0"
+version = "2.1.0"
 description = "Deterministic Solana long-tail token forensics, Token-2022 2nd-hop BPF audit, RFC 8785 JCS + Ed25519 verifiable receipts, and MCP AI agent powered by CoinGecko API and Solana Mainnet RPC."
 readme = "README.md"
 license = { text = "MIT" }

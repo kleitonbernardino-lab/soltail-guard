@@ -1,6 +1,6 @@
 """SolTail Guard v2.0.0 — Deterministic Solana Long-Tail Token Forensics & Verifiable AI Agent."""
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 
 from soltail_guard.agent import TOOL_SCHEMAS, SolTailAgent
 from soltail_guard.jcs import canonicalize_jcs

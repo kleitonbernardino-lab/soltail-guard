@@ -465,12 +465,23 @@ class CoinGeckoClient:
         return pools_out
 
     def fetch_pool_trades(self, pool_address: str) -> dict[str, Any]:
-        """Fetch recent pool trades for descriptive behavioral telemetry (anomalous ratio + unique traders)."""
+        """Fetch pool trades (/trades/range on Analyst+ with fallback to /trades) for descriptive behavioral telemetry."""
         if not pool_address or not BASE58_ADDR_RE.match(pool_address):
             return {"available": False, "trades_count": 0}
         base, headers, tier = self._onchain_base_and_headers()
-        url = f"{base}/networks/solana/pools/{urllib.parse.quote(pool_address)}/trades"
-        data = _http_json(url, headers=headers, timeout=self.timeout)
+        endpoint_used = f"/networks/solana/pools/{pool_address}/trades"
+        data: dict[str, Any] | None = None
+        if self.has_pro_key():
+            now_ts = int(time.time())
+            range_ep = f"/networks/solana/pools/{urllib.parse.quote(pool_address)}/trades/range?from={now_ts - 86400}&to={now_ts}"
+            try:
+                data = _http_json(f"{base}{range_ep}", headers=headers, timeout=self.timeout)
+                endpoint_used = f"/networks/solana/pools/{pool_address}/trades/range"
+            except DataSourceError:
+                data = None
+        if data is None:
+            url = f"{base}/networks/solana/pools/{urllib.parse.quote(pool_address)}/trades"
+            data = _http_json(url, headers=headers, timeout=self.timeout)
         items = data.get("data") or []
         traders: set[str] = set()
         anomalous_count = 0
@@ -492,13 +503,48 @@ class CoinGeckoClient:
         return {
             "available": n > 0,
             "source_tier": tier,
-            "endpoint": f"/networks/solana/pools/{pool_address}/trades",
+            "endpoint": endpoint_used,
             "trades_count": n,
             "unique_traders": len(traders),
             "buys_sample": buys,
             "sells_sample": sells,
             "anomalous_count": anomalous_count,
             "anomalous_ratio_pct": round((anomalous_count / n) * 100.0, 2) if n > 0 else None,
+        }
+
+    def fetch_coin_contract_metadata(self, mint: str) -> dict[str, Any]:
+        """Fetch CoinGecko main /coins/solana/contract/{mint} metadata (categories, official links, ATH/ATL)."""
+        mint_clean = resolve_solana_mint(mint)
+        base, headers, tier = self._market_base_and_headers()
+        url = f"{base}/coins/solana/contract/{urllib.parse.quote(mint_clean)}"
+        data = _http_json(url, headers=headers, timeout=self.timeout)
+        mkt = data.get("market_data") or {}
+        return {
+            "available": bool(data.get("id")),
+            "source_tier": tier,
+            "endpoint": f"/coins/solana/contract/{mint_clean}",
+            "coin_id": data.get("id"),
+            "categories": (data.get("categories") or [])[:8],
+            "ath_usd": _safe_float((mkt.get("ath") or {}).get("usd")),
+            "atl_usd": _safe_float((mkt.get("atl") or {}).get("usd")),
+            "price_change_30d_pct": _safe_float(mkt.get("price_change_percentage_30d")),
+            "homepage": ((data.get("links") or {}).get("homepage") or [""])[0],
+        }
+
+    @staticmethod
+    def build_ws_g5_pool_stats_spec(pool_address: str) -> dict[str, Any]:
+        """Build CoinGecko WebSocket G5 (OnchainPoolStats) subscription payload (0.1 credits/msg, Analyst+)."""
+        return {
+            "ws_url": "wss://stream.coingecko.com/v1",
+            "channel": "OnchainPoolStats",
+            "credit_cost_per_msg": 0.1,
+            "subscribe_frame": {
+                "command": "subscribe",
+                "identifier": json.dumps(
+                    {"channel": "OnchainPoolStats", "network": "solana", "pool_address": pool_address},
+                    separators=(",", ":"),
+                ),
+            },
         }
 
     def fetch_pool_liquidity_events(self, pool_address: str, dex_id: str) -> dict[str, Any]:

@@ -372,8 +372,17 @@ def test_wsgi_routes_and_mcp_v2_offline() -> None:
 
     st, health = _wsgi_call(app, "GET", "/api/health")
     assert st == 200
-    assert health["version"] == "2.0.0"
+    assert health["version"] == "2.1.0"
     assert health["bundled_snapshots_count"] >= 20
+
+    st, matrix = _wsgi_call(app, "GET", "/api/matrix")
+    assert st == 200
+    assert matrix["interconnected_apis_count"] == 15
+    assert len(matrix["polyglot_stack"]) == 4
+
+    ws_spec = CoinGeckoClient.build_ws_g5_pool_stats_spec("Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE")
+    assert ws_spec["channel"] == "OnchainPoolStats"
+    assert ws_spec["credit_cost_per_msg"] == 0.1
 
     st, snaps = _wsgi_call(app, "GET", "/api/snapshots")
     assert st == 200

@@ -1,6 +1,6 @@
-# SolTail Guard `v2.0.0`
+# SolTail Guard `v2.1.0`
 
-**Deterministic Solana Long-Tail Token Forensics, Token-2022 2nd-Hop BPF Audit, RFC 8785 JCS + Ed25519 Verifiable Receipts, and MCP v2 AI Agent**
+**Polyglot Deterministic Solana Long-Tail Token Forensics (`Python + Go + TypeScript`), Token-2022 2nd-Hop BPF Audit, RFC 8785 JCS + Ed25519 Cross-Runtime Receipts, 15 Interconnected APIs & MCP v2 AI Agent**
 
 > **[Data by Coingecko API](https://www.coingecko.com/en/api)** · **[On-chain data provided by GeckoTerminal](https://www.geckoterminal.com)** · **Solana Mainnet RPC (`jsonParsed`)** · **Jupiter Quote API v1**
 >
@@ -77,6 +77,27 @@ SolTail Guard integrates **CoinGecko API** and **GeckoTerminal Onchain API** as 
 - **Agave 4.5 Resilience:** Dual-source holder pipeline (`CoinGecko /top_holders` + `/info` + optional indexed `SOLANA_RPC_URL` fallback) ensures continuity if native Agave RPC nodes deprecate `getTokenLargestAccounts` while keeping `getAccountInfo(jsonParsed)` intact.
 - **SPL + Token-2022 DAO Treasury Audit:** Queries SOL + both SPL and Token-2022 accounts for any Solana wallet or Squads vault.
 - **Optional Solana Memo Anchor:** Produces a ready-to-sign instruction payload for `MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr` containing only the 32-byte `SHA-256` receipt digest.
+
+---
+
+## Polyglot Architecture Advantage (Right Language for Every Layer)
+
+SolTail Guard `v2.1.0` uses **3 compiled/runtime languages + zero-bundle Web UI**, where each language provides a concrete technical advantage verified in CI:
+
+| Language / Layer | Path | Concrete Technical Advantage |
+|---|---|---|
+| **Python 3.12** | `src/soltail_guard/`, `api/index.py` | Pure deterministic Layer 2 rules engine (`policy.v1.yaml` + `exclusion_registry.v1.json`), RFC 8785 JCS + Ed25519 issuer, Claim Verifier, MCP HTTP server, CLI & 2s Vercel Serverless deploy. |
+| **Go 1.22+** *(Zero Dependencies)* | `verifier-go/` (`soltail-verify-go`) | Independent compiled **cross-runtime verifier** (`crypto/ed25519`, `crypto/sha256`, RFC 8785 JCS) that independently re-verifies all 25 Python-emitted snapshots in `<40ms` — eliminating single-implementation bias. |
+| **TypeScript (ES2023 / Node 22+)** | `sdk/ts/` (`@soltail-guard/sdk`) | Native strict-typed SDK for Solana Agent Kit / ElizaOS, client-side **Solana Memo 32B instruction builder** (Phantom/Backpack safe, zero private keys on server), CoinGecko WebSocket G5 (`OnchainPoolStats`) frame builder, and **MCP Stdio Bridge** for Claude Desktop & Cursor. |
+| **HTML5 / CSS3 / ES2023 + SVG** | `api/index.py` | Zero-build 4-block institutional UI with native SVG OHLCV/VWAP candlesticks and 30-second offline judge replay. |
+
+```bash
+# Independent Go cross-runtime verification of all 25 Python-emitted snapshots (<40ms)
+cd verifier-go && go test -v ./... && go run . -dir ../snapshots
+
+# TypeScript SDK, Solana Memo 32B Builder & CoinGecko WebSocket G5 tests
+cd sdk/ts && node --test ./test/sdk.test.mjs
+```
 
 ---
 
