@@ -7,7 +7,14 @@ import copy
 import io
 import json
 from pathlib import Path
+import sys
 from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
 
 
 @contextmanager
@@ -45,7 +52,6 @@ from soltail_guard.rules_engine import (
 from soltail_guard.snapshots import COVERAGE_OK, COVERAGE_UNAVAILABLE, CoverageLedger, build_input_snapshot
 from soltail_guard.verifier import render_deterministic_summary, verify_narrative_claims
 
-ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOTS_DIR = ROOT / "snapshots"
 
 
