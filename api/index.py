@@ -79,7 +79,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>SolTail Guard v2.0 — Deterministic Solana Token Forensics &amp; Verifiable AI Agent</title>
+<title>SolTail Guard v2.1 — Deterministic Solana Token Forensics &amp; Verifiable AI Agent</title>
 <style>
   :root {
     --bg:#060911; --panel:#0d1322; --panel2:#111a2e; --border:#1e293b;
@@ -87,7 +87,9 @@ HTML_PAGE = r"""<!DOCTYPE html>
     --cyan:#38bdf8; --warn:#f59e0b; --danger:#ef4444; --slate:#64748b;
   }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.5; }
+  html, body { margin:0; max-width:100%; overflow-x:clip; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.5; }
+  main, .tab-panel, .card, .grid-2 > *, .grid-kpis > *, #fourBlockContainer, #fourBlockContainer > * { min-width:0; max-width:100%; }
+  p, .sub, .callout, .mono, h2, h3 { overflow-wrap:anywhere; word-break:break-word; }
   header {
     position:sticky; top:0; z-index:30; background:rgba(6,9,17,0.98);
     border-bottom:1px solid var(--border); padding:12px 24px;
@@ -106,11 +108,11 @@ HTML_PAGE = r"""<!DOCTYPE html>
     display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:0.8rem; color:var(--muted);
   }
   .ticker strong { color:var(--fg); }
-  main { max-width:1280px; margin:0 auto; padding:20px 24px 48px; display:grid; gap:18px; }
-  .tabs { display:flex; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--border); padding-bottom:12px; }
+  main { max-width:1280px; width:100%; margin:0 auto; padding:18px 20px 44px; display:grid; gap:18px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; border-bottom:1px solid var(--border); padding-bottom:12px; }
   .tab-btn {
-    padding:9px 15px; border-radius:8px; border:1px solid var(--border); background:var(--panel);
-    color:var(--muted); font:inherit; font-size:0.86rem; font-weight:700; cursor:pointer;
+    padding:8px 13px; border-radius:8px; border:1px solid var(--border); background:var(--panel);
+    color:var(--muted); font:inherit; font-size:0.83rem; font-weight:700; cursor:pointer;
   }
   .tab-btn.active { background:linear-gradient(135deg,rgba(153,69,255,0.24),rgba(20,241,149,0.18)); color:var(--fg); border-color:var(--accent); }
   .tab-panel { display:none; gap:18px; }
@@ -130,12 +132,12 @@ HTML_PAGE = r"""<!DOCTYPE html>
   .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
   .chip { font-size:0.76rem; padding:5px 10px; border-radius:999px; background:#0b1222; border:1px solid #334155; color:var(--cyan); cursor:pointer; }
   .chip:hover { border-color:var(--accent); color:var(--accent); }
-  .grid-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; }
-  .kpi { background:#080d18; border:1px solid var(--border); border-radius:10px; padding:12px; }
+  .grid-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+  .kpi { background:#080d18; border:1px solid var(--border); border-radius:10px; padding:12px; min-width:0; overflow:hidden; }
   .kpi .lbl { font-size:0.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; }
-  .kpi .val { font-size:1.05rem; font-weight:800; margin-top:4px; word-break:break-word; }
-  .kpi .meta { font-size:0.75rem; color:var(--muted); margin-top:3px; }
-  .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+  .kpi .val { font-size:1.0rem; font-weight:800; margin-top:4px; overflow-wrap:anywhere; word-break:break-word; }
+  .kpi .meta { font-size:0.74rem; color:var(--muted); margin-top:3px; overflow-wrap:anywhere; }
+  .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:16px; }
   .st-badge { display:inline-block; padding:3px 9px; border-radius:6px; font-size:0.74rem; font-weight:800; letter-spacing:0.03em; }
   .st-OBSERVED_RISK { background:rgba(239,68,68,0.16); color:#fca5a5; border:1px solid rgba(239,68,68,0.45); }
   .st-NO_SIGNAL_IN_WINDOW { background:rgba(20,241,149,0.14); color:#6ee7b7; border:1px solid rgba(20,241,149,0.4); }
