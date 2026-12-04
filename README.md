@@ -1,26 +1,26 @@
-# SolTail Guard
+# SolTail Guard `v1.0.0`
 
-**Deterministic Solana Long-Tail Token Due-Diligence & Risk-Forensics AI Agent**
+**Institutional Solana Long-Tail Token Forensics, DAO Treasury Guard & Native MCP AI Agent**
 
-> **Data by CoinGecko API** · Onchain Holder Concentration via Solana Mainnet JSON-RPC · Pure Python `>=3.11` · Zero Hardcoded Secrets · MIT License
+> **Data by CoinGecko API** · Onchain SPL Security & Balances via Solana Mainnet RPC · Native MCP JSON-RPC 2.0 (`/api/mcp`) · Zero Hardcoded Secrets · MIT License
 
-SolTail Guard is a grounded AI agent toolset, CLI, and serverless API built for the **Long Tail: AI Agents with CoinGecko Data** Solana hackathon track. Every number in its due-diligence memos is computed deterministically from live CoinGecko API responses and Solana Mainnet RPC state — with a verifiable `SHA-256` provenance receipt attached to every report.
+- **Live Institutional Terminal:** https://soltail-guard.vercel.app
+- **Native MCP Server Endpoint:** `POST https://soltail-guard.vercel.app/api/mcp` (`initialize`, `tools/list`, `tools/call`)
+- **2-Minute Technical Demo Video (1080p):** [`docs/video/soltail_guard_demo_2min.mp4`](docs/video/soltail_guard_demo_2min.mp4)
 
-## Why SolTail Guard?
-Long-tail Solana tokens suffer from thin liquidity, inflated FDVs, concentrated holder wallets, and cross-DEX price dispersion. Generic LLM wrappers hallucinate market numbers or miss onchain ownership concentration. SolTail Guard solves this by combining:
+## What Makes SolTail Guard Different?
+Built for the **Long Tail: AI Agents with CoinGecko Data** Solana hackathon track, SolTail Guard eliminates LLM numerical hallucination by combining **four live CoinGecko API & Solana Mainnet RPC capabilities** inside one auto-booting terminal, CLI, and native **Model Context Protocol (MCP)** server:
 
-1. **CoinGecko Market & Solana Onchain DEX API (`Data by CoinGecko API`):**
-   - Live `SOL` benchmark (`/simple/price?ids=solana`) for **relative alpha vs. Solana beta** (*"Why Did It Move?"* attribution).
-   - Solana SPL token market telemetry (`/networks/solana/tokens/{mint}`), top DEX pools (`/tokens/{mint}/pools`), and live long-tail trending scanner (`/networks/solana/trending_pools`).
-2. **Solana Mainnet JSON-RPC Verification (`getTokenSupply` + `getTokenLargestAccounts`):**
-   - Computes real onchain **Top-1 / Top-5 / Top-20 holder concentration (%)** and **Herfindahl–Hirschman Index (HHI)** directly from SPL token accounts.
-3. **Deterministic Risk-Forensics Engine & Agent Tool Schemas:**
-   - Computes `Liquidity / FDV`, `24h Volume / Liquidity` turnover (wash-trade / event-spike detector), cross-DEX price dispersion, buy/sell orderflow share, and a transparent `0–100` risk score with audit flags and a `SHA-256` receipt.
-   - Exposes standard JSON function-calling schemas (`/api/tools` and `soltail-guard tools`) so any autonomous agent (Gemini, OpenAI, MCP) can invoke grounded Solana due-diligence tools without hallucinating numbers.
-
-## Security & API Key Hygiene
-- **Zero hardcoded keys:** Optional `COINGECKO_PRO_API_KEY`, `COINGECKO_DEMO_API_KEY` / `COINGECKO_API_KEY`, and `SOLANA_RPC_URL` are read exclusively from environment variables and are **never** serialized into API responses, receipts, or logs.
-- Works out of the box against public endpoints and upgrades seamlessly when an Analyst/Pro CoinGecko key is set in the environment.
+1. **Token Forensics & 24h OHLCV Candlestick Engine (`POST /api/inspect`):**
+   - Pulls live `SOL` macro benchmark (`/simple/price`), Solana SPL token depth & top DEX pools (`/networks/solana/tokens/{mint}`), and **24h hourly OHLCV candles** (`/pools/{pool}/ohlcv/hour`) to compute realized volatility, max intraday drawdown, VWAP, `Liquidity/FDV`, `24h Vol/Liquidity` turnover anomalies, and **Why Did It Move?** relative alpha vs. `SOL`.
+   - Audits **Solana Mainnet SPL Mint Authority & Freeze Authority** directly via `getAccountInfo(jsonParsed)` plus Top-1 / Top-5 / Top-20 holder concentration & HHI via `getTokenLargestAccounts`.
+   - Emits a verifiable **`SHA-256` provenance receipt** and full 5-step tool execution trace with per-step latency.
+2. **Head-to-Head Solana Token Comparator (`POST /api/compare`):**
+   - Side-by-side deterministic risk, liquidity depth, volatility, and Mint/Freeze audit across any two Solana SPL tokens.
+3. **Solana Wallet / Squads DAO Treasury Risk Agent (`POST /api/treasury`):**
+   - Queries `getBalance` + `getTokenAccountsByOwner` directly on Solana Mainnet, batch-prices all SPL holdings via CoinGecko Onchain `/tokens/multi/{mints}`, flags single-asset and thin long-tail (`<$1M` DEX depth) exit risk, and outputs deterministic rebalance guidance.
+4. **Autonomous Natural-Language Console (`POST /api/agent`) & Native MCP Server (`POST /api/mcp`):**
+   - Routes natural-language queries (*"Compare JUP vs BONK"*, *"Why did WIF move?"*, *"Audit Solana treasury wallet ..."*, *"Scan trending Solana long-tail"*) to grounded tools, and speaks **MCP JSON-RPC 2.0** out of the box for Claude Desktop, Cursor, Antigravity, and LangGraph.
 
 ## Quickstart
 
@@ -28,24 +28,13 @@ Long-tail Solana tokens suffer from thin liquidity, inflated FDVs, concentrated 
 pip install -e ".[dev]"
 pytest -v -W error
 
-# Inspect any Solana SPL mint or known symbol (JUP, BONK, WIF, RAY, PYTH, ORCA)
 python -m soltail_guard inspect JUP
-python -m soltail_guard inspect DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 --json
-
-# Scan trending long-tail Solana pools
+python -m soltail_guard compare JUP BONK
+python -m soltail_guard treasury vines1vzrYbzLMRdu58ou5XTby4qAqVRLmqo36NKPTg
+python -m soltail_guard ask "Compare JUP vs BONK"
 python -m soltail_guard trending --limit 8
-
-# Export AI Agent tool-calling schemas
-python -m soltail_guard tools
 ```
 
-## API Endpoints (Vercel Serverless Ready)
-- `GET /` — Interactive Solana Long-Tail Forensics dashboard (`Data by CoinGecko API` prominently attributed).
-- `GET /api/health` — Service health and supported canonical Solana aliases.
-- `GET /api/tools` — Function-calling tool schemas for AI agents.
-- `POST /api/inspect` — Live due-diligence report + Markdown memo + SHA-256 provenance receipt (`{"mint_or_symbol": "JUP", "include_solana_rpc": true}`).
-- `GET /api/trending?limit=8` — Live scan of trending Solana long-tail DEX pools.
-
-## Attribution & License
-- **Data by CoinGecko API**
-- Released under the [MIT License](LICENSE).
+## Security & Attribution
+- Optional `COINGECKO_PRO_API_KEY`, `COINGECKO_DEMO_API_KEY` / `COINGECKO_API_KEY`, and `SOLANA_RPC_URL` are read strictly from environment variables and never exposed in responses, memos, or logs.
+- **Data by CoinGecko API** · Released under the [MIT License](LICENSE).

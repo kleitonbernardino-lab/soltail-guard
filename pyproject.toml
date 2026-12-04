@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "soltail-guard"
-version = "0.1.0"
-description = "Deterministic Solana long-tail token due-diligence and risk-forensics AI agent powered by CoinGecko API and Solana Mainnet RPC."
+version = "1.0.0"
+description = "Institutional Solana long-tail token forensics, DAO treasury guard, and MCP AI agent powered by CoinGecko API and Solana Mainnet RPC."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
