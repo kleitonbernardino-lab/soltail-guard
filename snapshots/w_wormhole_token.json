@@ -1,0 +1,382 @@
+{
+  "snapshot_id": "w_wormhole_token",
+  "archetype": "INCOMPLETE_COVERAGE",
+  "label": "W (SPL_TOKEN) \u2014 INCOMPLETE_COVERAGE",
+  "snapshot": {
+    "schema_version": "soltail.snapshot.v1",
+    "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+    "captured_at_utc": "2026-12-04T01:15:55+00:00",
+    "sol_benchmark": {
+      "source_tier": "coingecko_public",
+      "endpoint": "/simple/price?ids=solana",
+      "sol_price_usd": 69.41,
+      "sol_24h_vol_usd": 9560984694.966745,
+      "sol_24h_change_pct": -2.0388713920114845
+    },
+    "token_data": {
+      "source_tier": "coingecko_onchain_public",
+      "endpoint": "/networks/solana/tokens/85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ?include=top_pools&include_composition=true",
+      "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+      "name": "Wormhole Token",
+      "symbol": "W",
+      "decimals": 6,
+      "coingecko_coin_id": "wormhole",
+      "price_usd": 0.008915732007,
+      "fdv_usd": 89156934.7107441,
+      "market_cap_usd": 61305665.7898092,
+      "total_reserve_usd": 475356.0457334035,
+      "top_pool_quote_liquidity_usd": 51703.54126159746,
+      "launchpad_details": null,
+      "volume_24h_usd": 72870.7881714688,
+      "gt_score": null
+    },
+    "token_info": {},
+    "pools": [
+      {
+        "pool_address": "4gBdoceUxqqcyzgAqkN3wC5FivB34FwFJvTvgdUf6vLz",
+        "name": "W / USDC",
+        "dex": "pumpswap",
+        "pool_created_at": "2025-03-20T15:52:00Z",
+        "base_token_price_usd": 0.008915732007,
+        "reserve_usd": 103187.8875,
+        "quote_token_liquidity_usd": null,
+        "launchpad_details": null,
+        "volume_24h_usd": 27054.2346621114,
+        "price_change_24h_pct": -0.6,
+        "price_change_6h_pct": 2.4,
+        "price_change_1h_pct": 1.38,
+        "buys_24h": 517,
+        "sells_24h": 534,
+        "buyers_24h": 85,
+        "sellers_24h": 99
+      },
+      {
+        "pool_address": "CwHuXNNkj5inuj2ZXaU1DtjA5Nxfoiy4nNoc1PQQJxTR",
+        "name": "W / SOL",
+        "dex": "orca",
+        "pool_created_at": "2026-05-01T00:04:27Z",
+        "base_token_price_usd": 0.008945307663,
+        "reserve_usd": 50517.8608,
+        "quote_token_liquidity_usd": null,
+        "launchpad_details": null,
+        "volume_24h_usd": 40736.9361052307,
+        "price_change_24h_pct": 0.77,
+        "price_change_6h_pct": 2.35,
+        "price_change_1h_pct": 1.83,
+        "buys_24h": 1279,
+        "sells_24h": 1239,
+        "buyers_24h": 98,
+        "sellers_24h": 110
+      },
+      {
+        "pool_address": "3u3Q5Qqsx9664JJj52KxpJ7AtsYu99ft21WH6NBHT3FS",
+        "name": "TIP / W",
+        "dex": "raydium-clmm",
+        "pool_created_at": "2025-04-05T05:28:00Z",
+        "base_token_price_usd": 0.01773876374,
+        "reserve_usd": 26626.2052,
+        "quote_token_liquidity_usd": null,
+        "launchpad_details": null,
+        "volume_24h_usd": 257.0829353922,
+        "price_change_24h_pct": -0.19,
+        "price_change_6h_pct": 2.33,
+        "price_change_1h_pct": 0.31,
+        "buys_24h": 240,
+        "sells_24h": 158,
+        "buyers_24h": 31,
+        "sellers_24h": 33
+      },
+      {
+        "pool_address": "BT1Zt5Y8dzjTyTgPo5FTnVdWutTQrTu4qBMXDrxXkBN9",
+        "name": "W / SOL",
+        "dex": "raydium",
+        "pool_created_at": "2024-04-03T11:50:00Z",
+        "base_token_price_usd": 0.008921493567,
+        "reserve_usd": 6029.1215,
+        "quote_token_liquidity_usd": null,
+        "launchpad_details": null,
+        "volume_24h_usd": 726.5675320059,
+        "price_change_24h_pct": 0.09,
+        "price_change_6h_pct": 2.38,
+        "price_change_1h_pct": 0.98,
+        "buys_24h": 184,
+        "sells_24h": 256,
+        "buyers_24h": 53,
+        "sellers_24h": 80
+      },
+      {
+        "pool_address": "8vzteg1aEVoBogumo6vRgnppRMpVt9GeFXCVmgWaf9TA",
+        "name": "W / SOL",
+        "dex": "orca",
+        "pool_created_at": "2026-10-14T18:47:45Z",
+        "base_token_price_usd": 0.008923985596,
+        "reserve_usd": 1550.8947,
+        "quote_token_liquidity_usd": null,
+        "launchpad_details": null,
+        "volume_24h_usd": 669.4902232205,
+        "price_change_24h_pct": -0.69,
+        "price_change_6h_pct": 2.92,
+        "price_change_1h_pct": 1.31,
+        "buys_24h": 167,
+        "sells_24h": 166,
+        "buyers_24h": 45,
+        "sellers_24h": 57
+      }
+    ],
+    "ohlcv_candles": [],
+    "pool_trades": {},
+    "liquidity_events": {
+      "available": false,
+      "supported": true,
+      "dex": "pumpswap",
+      "reason": "requires_analyst_tier",
+      "events_count": 0,
+      "adds_count": 0,
+      "removes_count": 0
+    },
+    "top_holders_cg": {
+      "available": false,
+      "reason": "requires_analyst_tier",
+      "endpoint": "/networks/solana/tokens/85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ/top_holders",
+      "holders": []
+    },
+    "mint_inspection": {
+      "rpc_endpoint": "https://api.mainnet-beta.solana.com",
+      "slot": 477185475,
+      "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+      "owner_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "token_standard": "SPL_TOKEN",
+      "is_token_2022": false,
+      "mint_authority": null,
+      "freeze_authority": null,
+      "is_initialized": true,
+      "decimals": 6,
+      "total_supply_ui": 9999956777.180815,
+      "mint_authority_revoked": true,
+      "freeze_authority_revoked": true,
+      "extensions_list": [],
+      "token_2022": {
+        "extensions_count": 0,
+        "extensions": [],
+        "permanent_delegate": null,
+        "mint_close_authority": null,
+        "default_account_state": null,
+        "pausable_present": false,
+        "pausable_paused": false,
+        "confidential_transfer_present": false,
+        "non_transferable": false,
+        "transfer_fee": {
+          "present": false
+        },
+        "transfer_hook": {
+          "present": false
+        },
+        "metadata_pointer_present": false,
+        "token_metadata_present": false
+      },
+      "authority_governance": {}
+    },
+    "solana_holders_rpc": {
+      "error": "Solana RPC getTokenLargestAccounts failed across endpoints: HTTP 429 fetching https://solana-rpc.publicnode.com",
+      "top_balances_ui": []
+    },
+    "jupiter_exit_quotes": {
+      "available": true,
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote",
+      "output_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "output_symbol": "USDC",
+      "max_accounts": 64,
+      "tiers": [
+        {
+          "size_usd": 500,
+          "status": "OK",
+          "no_route": false,
+          "input_amount_raw": "56080644820",
+          "output_symbol": "USDC",
+          "out_amount_ui": 497.0159,
+          "price_impact_decimal": 0.009739964228291409,
+          "price_impact_pct": 0.974,
+          "route_steps": 2,
+          "amm_labels": [
+            "Whirlpool",
+            "BisonFi"
+          ]
+        },
+        {
+          "size_usd": 2500,
+          "status": "OK",
+          "no_route": false,
+          "input_amount_raw": "280403224102",
+          "output_symbol": "USDC",
+          "out_amount_ui": 2473.0693,
+          "price_impact_decimal": 0.014525706864058746,
+          "price_impact_pct": 1.4526,
+          "route_steps": 4,
+          "amm_labels": [
+            "Whirlpool",
+            "BisonFi",
+            "Pump.fun Amm",
+            "Manifest"
+          ]
+        },
+        {
+          "size_usd": 10000,
+          "status": "OK",
+          "no_route": false,
+          "input_amount_raw": "1121612896411",
+          "output_symbol": "USDC",
+          "out_amount_ui": 9592.6663,
+          "price_impact_decimal": 0.04437313292074635,
+          "price_impact_pct": 4.4373,
+          "route_steps": 4,
+          "amm_labels": [
+            "Manifest",
+            "Pump.fun Amm",
+            "Whirlpool",
+            "BisonFi"
+          ]
+        }
+      ]
+    },
+    "coverage_ledger": {
+      "total_probes": 10,
+      "counts": {
+        "OK": 4,
+        "DEGRADED": 3,
+        "UNAVAILABLE": 3,
+        "NOT_APPLICABLE": 0
+      },
+      "entries": [
+        {
+          "domain": "macro_benchmark",
+          "source": "coingecko_market",
+          "status": "OK",
+          "endpoint": "/simple/price?ids=solana",
+          "tier": "coingecko_public",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:15:36+00:00",
+          "reason": ""
+        },
+        {
+          "domain": "liquidity",
+          "source": "coingecko_onchain_token",
+          "status": "OK",
+          "endpoint": "/networks/solana/tokens/85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ?include=top_pools&include_composition=true",
+          "tier": "coingecko_onchain_public",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:15:36+00:00",
+          "reason": ""
+        },
+        {
+          "domain": "token_metadata",
+          "source": "coingecko_onchain_info",
+          "status": "DEGRADED",
+          "endpoint": "",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:15:38+00:00",
+          "reason": "HTTP 429 fetching https://api.geckoterminal.com/api/v2/networks/solana/tokens/85VBFQZC9TZkfaptBWjvUw"
+        },
+        {
+          "domain": "holders_cg_analyst",
+          "source": "coingecko_top_holders",
+          "status": "UNAVAILABLE",
+          "endpoint": "/networks/solana/tokens/85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ/top_holders",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:15:38+00:00",
+          "reason": "requires_analyst_tier"
+        },
+        {
+          "domain": "ohlcv_24h",
+          "source": "coingecko_onchain_ohlcv",
+          "status": "DEGRADED",
+          "endpoint": "",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:15:39+00:00",
+          "reason": "HTTP 429 fetching https://api.geckoterminal.com/api/v2/networks/solana/pools/4gBdoceUxqqcyzgAqkN3wC5"
+        },
+        {
+          "domain": "behavioral",
+          "source": "coingecko_onchain_trades",
+          "status": "DEGRADED",
+          "endpoint": "",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:15:40+00:00",
+          "reason": "HTTP 429 fetching https://api.geckoterminal.com/api/v2/networks/solana/pools/4gBdoceUxqqcyzgAqkN3wC5"
+        },
+        {
+          "domain": "liquidity_events",
+          "source": "coingecko_liquidity_events",
+          "status": "UNAVAILABLE",
+          "endpoint": "",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:15:40+00:00",
+          "reason": "requires_analyst_tier"
+        },
+        {
+          "domain": "token_program",
+          "source": "solana_rpc_jsonParsed_2nd_hop_bpf",
+          "status": "OK",
+          "endpoint": "https://api.mainnet-beta.solana.com",
+          "tier": "",
+          "slot": 477185475,
+          "observed_at_utc": "2026-12-04T01:15:41+00:00",
+          "reason": ""
+        },
+        {
+          "domain": "holders",
+          "source": "solana_rpc_largest_accounts",
+          "status": "UNAVAILABLE",
+          "endpoint": "",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:15:54+00:00",
+          "reason": "Solana RPC getTokenLargestAccounts failed across endpoints: HTTP 429 fetching https://solana-rpc.pub"
+        },
+        {
+          "domain": "exit_quote",
+          "source": "jupiter_quote_v1",
+          "status": "OK",
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:15:55+00:00",
+          "reason": ""
+        }
+      ]
+    }
+  },
+  "receipt": {
+    "schema_version": "soltail.receipt.v2",
+    "canonicalization": "RFC8785-JCS",
+    "hash_algorithm": "SHA-256",
+    "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+    "snapshot_captured_at_utc": "2026-12-04T01:15:55+00:00",
+    "policy_version": "soltail.policy.v1.0.0",
+    "exclusion_registry_version": "2026.12.v1",
+    "input_snapshot_hash": "d300dffc1c69ff8c7d402cf9e4ed9b79db21ed2ce78a0950b01ea3a12b2d8b9e",
+    "policy_digest": "f432efff6a4f0641eb26c1830e76ba7a14094d7168450f761b83127f039f1875",
+    "registry_digest": "909c99b55ad640a245a1fd46cde8fd2ce8ad5af84a32aaebb8411545c676d3bf",
+    "deterministic_output_hash": "5f169597b800cf5c778ba752e0268c17e3482e5e7b54825c33f4d032f312be6c",
+    "prev_receipt_hash": "4e1473ec1e6ed0635d0dd0f2b1aadbfe17c35aad637f4626895299cc9c54aed1",
+    "receipt_hash": "2c71e6f015f684ddefe7bf76492154fc6d7233e84a35fee89083472d2db256fa",
+    "signature": {
+      "algorithm": "Ed25519",
+      "rfc": "RFC8032",
+      "key_origin": "ephemeral_session",
+      "public_key_hex": "c057349b62b3b4b29ad84a5380ea67ab9fb48e4e87b88b493bbcb0b1bc0b468d",
+      "signature_hex": "70e403445eeb1e2601eaf06f612aa1b9b5ca579e76b95931acbfede0f910723771cd8f96553cef22d3401c7de133f050d4b51549454ef92d9d07628df3339b0b"
+    },
+    "solana_memo_anchor": {
+      "program_id": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+      "memo_utf8": "soltail:v2:2c71e6f015f684ddefe7bf76492154fc6d7233e84a35fee89083472d2db256fa",
+      "hash_bytes_len": 32,
+      "coingecko_data_onchain": false,
+      "compliance_note": "Anchors ONLY the opaque 32-byte SHA-256 receipt digest; zero CoinGecko market/onchain data is written on-chain."
+    }
+  }
+}

@@ -1,0 +1,609 @@
+{
+  "snapshot_id": "hnt_depin_token",
+  "archetype": "GRADUATED_CLEAN",
+  "label": "HNT (SPL_TOKEN) \u2014 OBSERVED_HIGH_RISK",
+  "snapshot": {
+    "schema_version": "soltail.snapshot.v1",
+    "mint": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
+    "captured_at_utc": "2026-12-04T01:23:43+00:00",
+    "sol_benchmark": {
+      "source_tier": "coingecko_public",
+      "endpoint": "/simple/price?ids=solana",
+      "sol_price_usd": 69.16,
+      "sol_24h_vol_usd": 9534991805.949913,
+      "sol_24h_change_pct": -2.5633751829944824
+    },
+    "token_data": {
+      "source_tier": "coingecko_onchain_public",
+      "endpoint": "/networks/solana/tokens/hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux?include=top_pools&include_composition=true",
+      "mint": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
+      "name": "Helium Network Token",
+      "symbol": "HNT",
+      "decimals": 8,
+      "coingecko_coin_id": "helium",
+      "price_usd": 0.1941878627,
+      "fdv_usd": 40002308.6794415,
+      "market_cap_usd": 39959294.0873602,
+      "total_reserve_usd": 198899.77164637204,
+      "top_pool_quote_liquidity_usd": 102402.553363099,
+      "launchpad_details": null,
+      "volume_24h_usd": 145013.944094487,
+      "gt_score": null
+    },
+    "token_info": {
+      "source_tier": "coingecko_onchain_public",
+      "endpoint": "/networks/solana/tokens/hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux/info",
+      "gt_score": 43.83991558441559,
+      "gt_score_details": {
+        "pool": 62.857,
+        "transaction": 64.0,
+        "creation": 100.0,
+        "info": 100.0,
+        "holders": 62.5
+      },
+      "gt_verified": true,
+      "is_honeypot": "unknown",
+      "mint_authority_cg": "yes",
+      "freeze_authority_cg": "no",
+      "holders_count": 536527,
+      "holders_distribution_pct": {
+        "top_10": 28.484,
+        "11_20": 16.0952,
+        "21_40": 13.0802,
+        "rest": 42.3406
+      },
+      "websites": [
+        "https://www.helium.com"
+      ],
+      "categories": []
+    },
+    "pools": [
+      {
+        "pool_address": "91axdGmMoqQQg2MPUXKxT3bdqX4p2RMLXqZSQgXn2JpM",
+        "name": "HNT / SOL",
+        "dex": "raydium",
+        "pool_created_at": "2023-04-22T17:40:01Z",
+        "base_token_price_usd": 0.1941878627,
+        "reserve_usd": 204370.0628,
+        "quote_token_liquidity_usd": null,
+        "launchpad_details": null,
+        "volume_24h_usd": 116721.398234064,
+        "price_change_24h_pct": -4.56,
+        "price_change_6h_pct": 3.71,
+        "price_change_1h_pct": 0.84,
+        "buys_24h": 2726,
+        "sells_24h": 2108,
+        "buyers_24h": 262,
+        "sellers_24h": 241
+      },
+      {
+        "pool_address": "Eqw3bZU92t5LbTFKbaA4MTBvHcvYZDBnW7dxi14wemCF",
+        "name": "HNT / USDC",
+        "dex": "raydium",
+        "pool_created_at": "2026-06-04T17:12:45Z",
+        "base_token_price_usd": 0.1931634273,
+        "reserve_usd": 81082.4808,
+        "quote_token_liquidity_usd": null,
+        "launchpad_details": null,
+        "volume_24h_usd": 21570.2062102105,
+        "price_change_24h_pct": -6.76,
+        "price_change_6h_pct": 1.49,
+        "price_change_1h_pct": -0.02,
+        "buys_24h": 237,
+        "sells_24h": 904,
+        "buyers_24h": 69,
+        "sellers_24h": 148
+      },
+      {
+        "pool_address": "5qrvgpvr55Eo7c5bBcwopdiQ6TpvceiRm42yjHTbtDvc",
+        "name": "HNT / SOL",
+        "dex": "orca",
+        "pool_created_at": "2026-05-01T00:06:12Z",
+        "base_token_price_usd": 0.1941268395,
+        "reserve_usd": 10181.2428,
+        "quote_token_liquidity_usd": null,
+        "launchpad_details": null,
+        "volume_24h_usd": 1892.6882885168,
+        "price_change_24h_pct": -4.35,
+        "price_change_6h_pct": 3.6,
+        "price_change_1h_pct": 0.65,
+        "buys_24h": 1379,
+        "sells_24h": 1476,
+        "buyers_24h": 72,
+        "sellers_24h": 70
+      },
+      {
+        "pool_address": "CSP4RmB6kBHkKGkyTnzt9zYYXDA8SbZ5Do5WfZcjqjE4",
+        "name": "HNT / SOL",
+        "dex": "orca",
+        "pool_created_at": "2023-10-05T15:33:02Z",
+        "base_token_price_usd": 0.1938195936,
+        "reserve_usd": 8836.8493,
+        "quote_token_liquidity_usd": null,
+        "launchpad_details": null,
+        "volume_24h_usd": 1775.5095097802,
+        "price_change_24h_pct": -4.9,
+        "price_change_6h_pct": 3.37,
+        "price_change_1h_pct": -0.62,
+        "buys_24h": 692,
+        "sells_24h": 920,
+        "buyers_24h": 175,
+        "sellers_24h": 246
+      },
+      {
+        "pool_address": "45zpzzpZquaVv4BAdXfzNbuba7DAXV32d1sTrUh5wcnW",
+        "name": "HNT / MOBILE",
+        "dex": "orca",
+        "pool_created_at": "2023-07-05T14:33:04Z",
+        "base_token_price_usd": 0.1933414364,
+        "reserve_usd": 7179.4657,
+        "quote_token_liquidity_usd": null,
+        "launchpad_details": null,
+        "volume_24h_usd": 1133.0942100427,
+        "price_change_24h_pct": -5.5,
+        "price_change_6h_pct": 3.1,
+        "price_change_1h_pct": -0.23,
+        "buys_24h": 215,
+        "sells_24h": 190,
+        "buyers_24h": 65,
+        "sellers_24h": 61
+      }
+    ],
+    "ohlcv_candles": [
+      {
+        "ts": 1796263200,
+        "open": 0.20505568186517964,
+        "high": 0.20633527984579492,
+        "low": 0.20252431692307687,
+        "close": 0.20477561769433278,
+        "volume": 1799.9071893746575
+      },
+      {
+        "ts": 1796266800,
+        "open": 0.20477561769433278,
+        "high": 0.20865719238271185,
+        "low": 0.2042295748084452,
+        "close": 0.20865719238271185,
+        "volume": 791.3340349140522
+      },
+      {
+        "ts": 1796270400,
+        "open": 0.20865719238271185,
+        "high": 0.20865719238271185,
+        "low": 0.2060913518288788,
+        "close": 0.20746332450846008,
+        "volume": 735.5320459481875
+      },
+      {
+        "ts": 1796274000,
+        "open": 0.20746332450846008,
+        "high": 0.20907249890601678,
+        "low": 0.2010680057620955,
+        "close": 0.2010680057620955,
+        "volume": 2160.240251276936
+      },
+      {
+        "ts": 1796277600,
+        "open": 0.2010680057620955,
+        "high": 0.2030234587121528,
+        "low": 0.19922591079397856,
+        "close": 0.2022911389667623,
+        "volume": 1976.096537089397
+      },
+      {
+        "ts": 1796281200,
+        "open": 0.2022911389667623,
+        "high": 0.20410282188053755,
+        "low": 0.19934041290121687,
+        "close": 0.2011946897050619,
+        "volume": 2338.883412379303
+      },
+      {
+        "ts": 1796284800,
+        "open": 0.2011946897050619,
+        "high": 0.2045533248599793,
+        "low": 0.19925420992406428,
+        "close": 0.2025928716098555,
+        "volume": 4883.125302832066
+      },
+      {
+        "ts": 1796288400,
+        "open": 0.2025928716098555,
+        "high": 0.2025928716098555,
+        "low": 0.18982146999488062,
+        "close": 0.19208317586535975,
+        "volume": 14771.959202421272
+      },
+      {
+        "ts": 1796292000,
+        "open": 0.19208317586535975,
+        "high": 0.19349764480052517,
+        "low": 0.18525856059989154,
+        "close": 0.18722360334672886,
+        "volume": 11153.043385094388
+      },
+      {
+        "ts": 1796295600,
+        "open": 0.18722360334672886,
+        "high": 0.18973967785829615,
+        "low": 0.18405725572494358,
+        "close": 0.18651217537429504,
+        "volume": 10890.470822121839
+      },
+      {
+        "ts": 1796299200,
+        "open": 0.18651217537429504,
+        "high": 0.18793362852628703,
+        "low": 0.1788083210788581,
+        "close": 0.18071623060110628,
+        "volume": 14958.018802763296
+      },
+      {
+        "ts": 1796302800,
+        "open": 0.18071623060110628,
+        "high": 0.19231035198568017,
+        "low": 0.17911107071644833,
+        "close": 0.19101098022448498,
+        "volume": 9744.61176106112
+      },
+      {
+        "ts": 1796306400,
+        "open": 0.19101098022448498,
+        "high": 0.1962006857690782,
+        "low": 0.190134930281179,
+        "close": 0.19485737337567532,
+        "volume": 7489.056039438983
+      },
+      {
+        "ts": 1796310000,
+        "open": 0.19485737337567532,
+        "high": 0.19621903442199307,
+        "low": 0.19114337995075312,
+        "close": 0.19589872062287814,
+        "volume": 3221.616236378224
+      },
+      {
+        "ts": 1796313600,
+        "open": 0.19589872062287814,
+        "high": 0.1981262889378536,
+        "low": 0.19478233262390107,
+        "close": 0.19595483335025501,
+        "volume": 4607.7098857692345
+      },
+      {
+        "ts": 1796317200,
+        "open": 0.19595483335025501,
+        "high": 0.19632841548655047,
+        "low": 0.19141937763968622,
+        "close": 0.19231298884784762,
+        "volume": 6287.1101588022475
+      },
+      {
+        "ts": 1796320800,
+        "open": 0.19231298884784762,
+        "high": 0.19231298884784762,
+        "low": 0.18577372182121973,
+        "close": 0.1889574017788474,
+        "volume": 3438.5441034813903
+      },
+      {
+        "ts": 1796324400,
+        "open": 0.1889574017788474,
+        "high": 0.18985718042643437,
+        "low": 0.18724121773813668,
+        "close": 0.18877523258518866,
+        "volume": 2344.848717452818
+      },
+      {
+        "ts": 1796328000,
+        "open": 0.18877523258518866,
+        "high": 0.19354126108734354,
+        "low": 0.18666889087572755,
+        "close": 0.19354126108734354,
+        "volume": 1387.834589512712
+      },
+      {
+        "ts": 1796331600,
+        "open": 0.19354126108734354,
+        "high": 0.19700058344762858,
+        "low": 0.19126162210139214,
+        "close": 0.19239163604935625,
+        "volume": 4184.197876639318
+      },
+      {
+        "ts": 1796335200,
+        "open": 0.19239163604935625,
+        "high": 0.20031686798780007,
+        "low": 0.19239163604935625,
+        "close": 0.19531320195596455,
+        "volume": 4103.632237225983
+      },
+      {
+        "ts": 1796338800,
+        "open": 0.19531320195596455,
+        "high": 0.19646295287394971,
+        "low": 0.1916836972114562,
+        "close": 0.19330398211620084,
+        "volume": 1331.4407211420805
+      },
+      {
+        "ts": 1796342400,
+        "open": 0.19330398211620084,
+        "high": 0.19489589584012418,
+        "low": 0.19190227748117902,
+        "close": 0.19446573490486607,
+        "volume": 1034.1898896331675
+      },
+      {
+        "ts": 1796346000,
+        "open": 0.19446573490486607,
+        "high": 0.19449956517470968,
+        "low": 0.19353310944190194,
+        "close": 0.19418786266498506,
+        "volume": 235.55767845922048
+      }
+    ],
+    "pool_trades": {},
+    "liquidity_events": {
+      "available": false,
+      "supported": false,
+      "dex": "raydium",
+      "reason": "dex_not_supported_by_liquidity_events",
+      "events_count": 0,
+      "adds_count": 0,
+      "removes_count": 0
+    },
+    "top_holders_cg": {
+      "available": false,
+      "reason": "requires_analyst_tier",
+      "endpoint": "/networks/solana/tokens/hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux/top_holders",
+      "holders": []
+    },
+    "mint_inspection": {
+      "rpc_endpoint": "https://api.mainnet-beta.solana.com",
+      "slot": 477187667,
+      "mint": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
+      "owner_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "token_standard": "SPL_TOKEN",
+      "is_token_2022": false,
+      "mint_authority": "3QqEkX1juz4bW8mCQBMJLWjEpHqYawvbEUvpc6iwYom3",
+      "freeze_authority": null,
+      "is_initialized": true,
+      "decimals": 8,
+      "total_supply_ui": 205997986.33374897,
+      "mint_authority_revoked": false,
+      "freeze_authority_revoked": true,
+      "extensions_list": [],
+      "token_2022": {
+        "extensions_count": 0,
+        "extensions": [],
+        "permanent_delegate": null,
+        "mint_close_authority": null,
+        "default_account_state": null,
+        "pausable_present": false,
+        "pausable_paused": false,
+        "confidential_transfer_present": false,
+        "non_transferable": false,
+        "transfer_fee": {
+          "present": false
+        },
+        "transfer_hook": {
+          "present": false
+        },
+        "metadata_pointer_present": false,
+        "token_metadata_present": false
+      },
+      "authority_governance": {
+        "mint_authority": {
+          "address": "3QqEkX1juz4bW8mCQBMJLWjEpHqYawvbEUvpc6iwYom3",
+          "kind": "PDA_OR_CUSTOM_PROGRAM",
+          "owner": "circAbx64bbsscPbQzZAUvuXpHqrCe6fLMzc2uKXz9g",
+          "executable": false
+        }
+      }
+    },
+    "solana_holders_rpc": {
+      "error": "Solana RPC getTokenLargestAccounts failed across endpoints: HTTP 429 fetching https://solana-rpc.publicnode.com",
+      "top_balances_ui": []
+    },
+    "jupiter_exit_quotes": {
+      "available": true,
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote",
+      "output_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "output_symbol": "USDC",
+      "max_accounts": 64,
+      "tiers": [
+        {
+          "size_usd": 500,
+          "status": "OK",
+          "no_route": false,
+          "input_amount_raw": "257482621749",
+          "output_symbol": "USDC",
+          "out_amount_ui": 494.6643,
+          "price_impact_decimal": 0.009955164050196946,
+          "price_impact_pct": 0.9955,
+          "route_steps": 2,
+          "amm_labels": [
+            "Raydium",
+            "BisonFi"
+          ]
+        },
+        {
+          "size_usd": 2500,
+          "status": "OK",
+          "no_route": false,
+          "input_amount_raw": "1287413108749",
+          "output_symbol": "USDC",
+          "out_amount_ui": 2442.322,
+          "price_impact_decimal": 0.02236395516719054,
+          "price_impact_pct": 2.2364,
+          "route_steps": 4,
+          "amm_labels": [
+            "Raydium",
+            "Quantum",
+            "BisonFi",
+            "Raydium CP"
+          ]
+        },
+        {
+          "size_usd": 10000,
+          "status": "OK",
+          "no_route": false,
+          "input_amount_raw": "5149652434997",
+          "output_symbol": "USDC",
+          "out_amount_ui": 9299.768,
+          "price_impact_decimal": 0.06934995747763725,
+          "price_impact_pct": 6.935,
+          "route_steps": 5,
+          "amm_labels": [
+            "Raydium",
+            "Whirlpool",
+            "BisonFi",
+            "PancakeSwap",
+            "Raydium CP"
+          ]
+        }
+      ]
+    },
+    "coverage_ledger": {
+      "total_probes": 10,
+      "counts": {
+        "OK": 6,
+        "DEGRADED": 2,
+        "UNAVAILABLE": 1,
+        "NOT_APPLICABLE": 1
+      },
+      "entries": [
+        {
+          "domain": "macro_benchmark",
+          "source": "coingecko_market",
+          "status": "OK",
+          "endpoint": "/simple/price?ids=solana",
+          "tier": "coingecko_public",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:23:23+00:00",
+          "reason": ""
+        },
+        {
+          "domain": "liquidity",
+          "source": "coingecko_onchain_token",
+          "status": "OK",
+          "endpoint": "/networks/solana/tokens/hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux?include=top_pools&include_composition=true",
+          "tier": "coingecko_onchain_public",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:23:23+00:00",
+          "reason": ""
+        },
+        {
+          "domain": "token_metadata",
+          "source": "coingecko_onchain_info",
+          "status": "OK",
+          "endpoint": "/networks/solana/tokens/hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux/info",
+          "tier": "coingecko_onchain_public",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:23:25+00:00",
+          "reason": ""
+        },
+        {
+          "domain": "holders_cg_analyst",
+          "source": "coingecko_top_holders",
+          "status": "UNAVAILABLE",
+          "endpoint": "/networks/solana/tokens/hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux/top_holders",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:23:25+00:00",
+          "reason": "requires_analyst_tier"
+        },
+        {
+          "domain": "ohlcv_24h",
+          "source": "coingecko_onchain_ohlcv",
+          "status": "OK",
+          "endpoint": "",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:23:26+00:00",
+          "reason": ""
+        },
+        {
+          "domain": "behavioral",
+          "source": "coingecko_onchain_trades",
+          "status": "DEGRADED",
+          "endpoint": "",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:23:27+00:00",
+          "reason": "HTTP 429 fetching https://api.geckoterminal.com/api/v2/networks/solana/pools/91axdGmMoqQQg2MPUXKxT3b"
+        },
+        {
+          "domain": "liquidity_events",
+          "source": "coingecko_liquidity_events",
+          "status": "NOT_APPLICABLE",
+          "endpoint": "",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:23:27+00:00",
+          "reason": "dex_not_supported_by_liquidity_events"
+        },
+        {
+          "domain": "token_program",
+          "source": "solana_rpc_jsonParsed_2nd_hop_bpf",
+          "status": "OK",
+          "endpoint": "https://api.mainnet-beta.solana.com",
+          "tier": "",
+          "slot": 477187667,
+          "observed_at_utc": "2026-12-04T01:23:28+00:00",
+          "reason": ""
+        },
+        {
+          "domain": "holders",
+          "source": "solana_rpc_largest_accounts",
+          "status": "DEGRADED",
+          "endpoint": "",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:23:42+00:00",
+          "reason": "Solana RPC getTokenLargestAccounts failed across endpoints: HTTP 429 fetching https://solana-rpc.pub"
+        },
+        {
+          "domain": "exit_quote",
+          "source": "jupiter_quote_v1",
+          "status": "OK",
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:23:43+00:00",
+          "reason": ""
+        }
+      ]
+    }
+  },
+  "receipt": {
+    "schema_version": "soltail.receipt.v2",
+    "canonicalization": "RFC8785-JCS",
+    "hash_algorithm": "SHA-256",
+    "mint": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
+    "snapshot_captured_at_utc": "2026-12-04T01:23:43+00:00",
+    "policy_version": "soltail.policy.v1.0.0",
+    "exclusion_registry_version": "2026.12.v1",
+    "input_snapshot_hash": "832cdacd78213adb862511790f55a99feb61a348b2311d8e0215a4bdfb0ceaab",
+    "policy_digest": "f432efff6a4f0641eb26c1830e76ba7a14094d7168450f761b83127f039f1875",
+    "registry_digest": "909c99b55ad640a245a1fd46cde8fd2ce8ad5af84a32aaebb8411545c676d3bf",
+    "deterministic_output_hash": "448ffb42e7250444bab0936a2508d2dbca53a554a35c45bfc3762424de6e3c28",
+    "prev_receipt_hash": "e3e18174c1503f95e6d873cc25cf02f4e7969ba550b2d0c4faf262b4c44ae5f1",
+    "receipt_hash": "c986d2bfa16ae4d8c4dc6431115260b6c41dc40701b3753d54cd668e29fdce64",
+    "signature": {
+      "algorithm": "Ed25519",
+      "rfc": "RFC8032",
+      "key_origin": "ephemeral_session",
+      "public_key_hex": "7eb4a3f1f1ff77d16c5c7bc2c82c7c900d9d153299a55e8e1783fdb72558ee0f",
+      "signature_hex": "14cbeee2650d9638152f006becff666fd1a102f21e9d403791c3eef446af2266748afe24054b79146a48f796c0dd24903703c3ad0e4cc102e7fb1f2f46e2120f"
+    },
+    "solana_memo_anchor": {
+      "program_id": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+      "memo_utf8": "soltail:v2:c986d2bfa16ae4d8c4dc6431115260b6c41dc40701b3753d54cd668e29fdce64",
+      "hash_bytes_len": 32,
+      "coingecko_data_onchain": false,
+      "compliance_note": "Anchors ONLY the opaque 32-byte SHA-256 receipt digest; zero CoinGecko market/onchain data is written on-chain."
+    }
+  }
+}

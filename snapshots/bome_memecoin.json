@@ -1,0 +1,283 @@
+{
+  "snapshot_id": "bome_memecoin",
+  "archetype": "INCOMPLETE_COVERAGE",
+  "label": "BOME (SPL_TOKEN) \u2014 INCOMPLETE_COVERAGE",
+  "snapshot": {
+    "schema_version": "soltail.snapshot.v1",
+    "mint": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+    "captured_at_utc": "2026-12-04T01:25:01+00:00",
+    "sol_benchmark": {
+      "source_tier": "coingecko_public",
+      "endpoint": "/simple/price?ids=solana",
+      "sol_price_usd": 69.03,
+      "sol_24h_vol_usd": 9520475474.987604,
+      "sol_24h_change_pct": -2.759846622527239
+    },
+    "token_data": {
+      "source_tier": "coingecko_onchain_public",
+      "endpoint": "/networks/solana/tokens/ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82?include=top_pools&include_composition=true",
+      "mint": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+      "name": "BOOK OF MEME",
+      "symbol": "BOME",
+      "decimals": 6,
+      "coingecko_coin_id": "book-of-meme",
+      "price_usd": 0.0005070165946,
+      "fdv_usd": 34916606.7295825,
+      "market_cap_usd": 34983972.4231548,
+      "total_reserve_usd": 4947422.291093808,
+      "top_pool_quote_liquidity_usd": 4900972.620227537,
+      "launchpad_details": null,
+      "volume_24h_usd": 1278970.07653969,
+      "gt_score": null
+    },
+    "token_info": {},
+    "pools": [],
+    "ohlcv_candles": [],
+    "pool_trades": {},
+    "liquidity_events": {},
+    "top_holders_cg": {
+      "available": false,
+      "reason": "requires_analyst_tier",
+      "endpoint": "/networks/solana/tokens/ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82/top_holders",
+      "holders": []
+    },
+    "mint_inspection": {
+      "rpc_endpoint": "https://api.mainnet-beta.solana.com",
+      "slot": 477188042,
+      "mint": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+      "owner_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "token_standard": "SPL_TOKEN",
+      "is_token_2022": false,
+      "mint_authority": null,
+      "freeze_authority": null,
+      "is_initialized": true,
+      "decimals": 6,
+      "total_supply_ui": 68866792727.38199,
+      "mint_authority_revoked": true,
+      "freeze_authority_revoked": true,
+      "extensions_list": [],
+      "token_2022": {
+        "extensions_count": 0,
+        "extensions": [],
+        "permanent_delegate": null,
+        "mint_close_authority": null,
+        "default_account_state": null,
+        "pausable_present": false,
+        "pausable_paused": false,
+        "confidential_transfer_present": false,
+        "non_transferable": false,
+        "transfer_fee": {
+          "present": false
+        },
+        "transfer_hook": {
+          "present": false
+        },
+        "metadata_pointer_present": false,
+        "token_metadata_present": false
+      },
+      "authority_governance": {}
+    },
+    "solana_holders_rpc": {
+      "error": "Solana RPC getTokenLargestAccounts failed across endpoints: HTTP 429 fetching https://solana-rpc.publicnode.com",
+      "top_balances_ui": []
+    },
+    "jupiter_exit_quotes": {
+      "available": true,
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote",
+      "output_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "output_symbol": "USDC",
+      "max_accounts": 64,
+      "tiers": [
+        {
+          "size_usd": 500,
+          "status": "OK",
+          "no_route": false,
+          "input_amount_raw": "986161015882",
+          "output_symbol": "USDC",
+          "out_amount_ui": 497.0639,
+          "price_impact_decimal": 0.0020403596972721617,
+          "price_impact_pct": 0.204,
+          "route_steps": 2,
+          "amm_labels": [
+            "Raydium",
+            "BisonFi"
+          ]
+        },
+        {
+          "size_usd": 2500,
+          "status": "OK",
+          "no_route": false,
+          "input_amount_raw": "4930805079412",
+          "output_symbol": "USDC",
+          "out_amount_ui": 2484.2376,
+          "price_impact_decimal": 0.002474789363627422,
+          "price_impact_pct": 0.2475,
+          "route_steps": 4,
+          "amm_labels": [
+            "Raydium",
+            "BisonFi",
+            "Raydium",
+            "Scorch"
+          ]
+        },
+        {
+          "size_usd": 10000,
+          "status": "OK",
+          "no_route": false,
+          "input_amount_raw": "19723220317649",
+          "output_symbol": "USDC",
+          "out_amount_ui": 9921.1461,
+          "price_impact_decimal": 0.004061315799428081,
+          "price_impact_pct": 0.4061,
+          "route_steps": 4,
+          "amm_labels": [
+            "Scorch",
+            "Raydium",
+            "BisonFi",
+            "Whirlpool"
+          ]
+        }
+      ]
+    },
+    "coverage_ledger": {
+      "total_probes": 10,
+      "counts": {
+        "OK": 4,
+        "DEGRADED": 1,
+        "UNAVAILABLE": 4,
+        "NOT_APPLICABLE": 1
+      },
+      "entries": [
+        {
+          "domain": "macro_benchmark",
+          "source": "coingecko_market",
+          "status": "OK",
+          "endpoint": "/simple/price?ids=solana",
+          "tier": "coingecko_public",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:24:44+00:00",
+          "reason": ""
+        },
+        {
+          "domain": "liquidity",
+          "source": "coingecko_onchain_token",
+          "status": "OK",
+          "endpoint": "/networks/solana/tokens/ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82?include=top_pools&include_composition=true",
+          "tier": "coingecko_onchain_public",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:24:44+00:00",
+          "reason": ""
+        },
+        {
+          "domain": "token_metadata",
+          "source": "coingecko_onchain_info",
+          "status": "DEGRADED",
+          "endpoint": "",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:24:46+00:00",
+          "reason": "HTTP 429 fetching https://api.geckoterminal.com/api/v2/networks/solana/tokens/ukHH6c7mMyiWCf1b9pnWe2"
+        },
+        {
+          "domain": "holders_cg_analyst",
+          "source": "coingecko_top_holders",
+          "status": "UNAVAILABLE",
+          "endpoint": "/networks/solana/tokens/ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82/top_holders",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:24:46+00:00",
+          "reason": "requires_analyst_tier"
+        },
+        {
+          "domain": "ohlcv_24h",
+          "source": "coingecko_onchain_ohlcv",
+          "status": "UNAVAILABLE",
+          "endpoint": "",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:24:46+00:00",
+          "reason": "no_graduated_pool"
+        },
+        {
+          "domain": "behavioral",
+          "source": "coingecko_onchain_trades",
+          "status": "UNAVAILABLE",
+          "endpoint": "",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:24:46+00:00",
+          "reason": "no_graduated_pool"
+        },
+        {
+          "domain": "liquidity_events",
+          "source": "coingecko_liquidity_events",
+          "status": "NOT_APPLICABLE",
+          "endpoint": "",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:24:46+00:00",
+          "reason": "no_graduated_pool"
+        },
+        {
+          "domain": "token_program",
+          "source": "solana_rpc_jsonParsed_2nd_hop_bpf",
+          "status": "OK",
+          "endpoint": "https://api.mainnet-beta.solana.com",
+          "tier": "",
+          "slot": 477188042,
+          "observed_at_utc": "2026-12-04T01:24:47+00:00",
+          "reason": ""
+        },
+        {
+          "domain": "holders",
+          "source": "solana_rpc_largest_accounts",
+          "status": "UNAVAILABLE",
+          "endpoint": "",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:25:01+00:00",
+          "reason": "Solana RPC getTokenLargestAccounts failed across endpoints: HTTP 429 fetching https://solana-rpc.pub"
+        },
+        {
+          "domain": "exit_quote",
+          "source": "jupiter_quote_v1",
+          "status": "OK",
+          "endpoint": "https://lite-api.jup.ag/swap/v1/quote",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:25:01+00:00",
+          "reason": ""
+        }
+      ]
+    }
+  },
+  "receipt": {
+    "schema_version": "soltail.receipt.v2",
+    "canonicalization": "RFC8785-JCS",
+    "hash_algorithm": "SHA-256",
+    "mint": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+    "snapshot_captured_at_utc": "2026-12-04T01:25:01+00:00",
+    "policy_version": "soltail.policy.v1.0.0",
+    "exclusion_registry_version": "2026.12.v1",
+    "input_snapshot_hash": "3aeb9756939696c6653495158ee069d0db6a9612348ab04eba2b8cc019e76a18",
+    "policy_digest": "f432efff6a4f0641eb26c1830e76ba7a14094d7168450f761b83127f039f1875",
+    "registry_digest": "909c99b55ad640a245a1fd46cde8fd2ce8ad5af84a32aaebb8411545c676d3bf",
+    "deterministic_output_hash": "235612970f568116a151a2522c10d2a6cded3469d319d7b967f398e9c4c6b4de",
+    "prev_receipt_hash": "78f989c1c497d545d46f0b57585a2b5f8bc2df8c1bd508d709f59a7eae94e130",
+    "receipt_hash": "668c72c41f458835386cb814623b16a3c8ea450123baf57753566e742c97496a",
+    "signature": {
+      "algorithm": "Ed25519",
+      "rfc": "RFC8032",
+      "key_origin": "ephemeral_session",
+      "public_key_hex": "7eb4a3f1f1ff77d16c5c7bc2c82c7c900d9d153299a55e8e1783fdb72558ee0f",
+      "signature_hex": "3dad4788826bb2197a6a7cf3d995e2c37f011325e364061ad77c8c508854ef21627123a7d67239bb0ab343b15edab242b78f4b7a0bdf628fbcc0537c5b086801"
+    },
+    "solana_memo_anchor": {
+      "program_id": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+      "memo_utf8": "soltail:v2:668c72c41f458835386cb814623b16a3c8ea450123baf57753566e742c97496a",
+      "hash_bytes_len": 32,
+      "coingecko_data_onchain": false,
+      "compliance_note": "Anchors ONLY the opaque 32-byte SHA-256 receipt digest; zero CoinGecko market/onchain data is written on-chain."
+    }
+  }
+}

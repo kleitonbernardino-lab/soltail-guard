@@ -4,15 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "soltail-guard"
-version = "1.0.0"
-description = "Institutional Solana long-tail token forensics, DAO treasury guard, and MCP AI agent powered by CoinGecko API and Solana Mainnet RPC."
+version = "2.0.0"
+description = "Deterministic Solana long-tail token forensics, Token-2022 2nd-hop BPF audit, RFC 8785 JCS + Ed25519 verifiable receipts, and MCP AI agent powered by CoinGecko API and Solana Mainnet RPC."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
 authors = [
   { name = "Kleiton Bernardino", email = "kleiton.bernardino@gmail.com" }
 ]
-dependencies = []
+dependencies = [
+  "cryptography>=42.0",
+  "PyYAML>=6.0",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
@@ -22,3 +25,6 @@ soltail-guard = "soltail_guard.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+soltail_guard = ["policies/*.yaml", "policies/*.json"]

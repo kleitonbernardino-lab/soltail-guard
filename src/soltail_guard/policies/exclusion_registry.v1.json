@@ -1,0 +1,120 @@
+{
+  "registry_version": "2026.12.v1",
+  "updated_at_utc": "2026-12-03",
+  "burn_addresses": {
+    "1nc1nerator11111111111111111111111111111111": "Solana Incinerator Burn Address",
+    "11111111111111111111111111111111": "System Program Null / Burn Address"
+  },
+  "amm_programs_and_authorities": {
+    "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA": {
+      "label": "PumpSwap AMM",
+      "category": "AMM_VAULT",
+      "exclude_from_whale_concentration": true
+    },
+    "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8": {
+      "label": "Raydium AMM v4",
+      "category": "AMM_VAULT",
+      "exclude_from_whale_concentration": true
+    },
+    "5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1": {
+      "label": "Raydium Authority v4",
+      "category": "AMM_VAULT",
+      "exclude_from_whale_concentration": true
+    },
+    "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C": {
+      "label": "Raydium CPMM",
+      "category": "AMM_VAULT",
+      "exclude_from_whale_concentration": true
+    },
+    "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK": {
+      "label": "Raydium CLMM",
+      "category": "AMM_VAULT",
+      "exclude_from_whale_concentration": true
+    },
+    "LockrWmn6K5twhz3y9w1dQERbmgSaRkfnTeTKbpofwE": {
+      "label": "Raydium Burn & Earn Lock",
+      "category": "NON_CANCELABLE_LP_LOCK",
+      "exclude_from_whale_concentration": true
+    },
+    "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG": {
+      "label": "Meteora DAMM v2",
+      "category": "AMM_VAULT",
+      "exclude_from_whale_concentration": true
+    },
+    "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo": {
+      "label": "Meteora DLMM",
+      "category": "AMM_VAULT",
+      "exclude_from_whale_concentration": true
+    },
+    "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc": {
+      "label": "Orca Whirlpools",
+      "category": "AMM_VAULT",
+      "exclude_from_whale_concentration": true
+    }
+  },
+  "lockers": {
+    "LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn": {
+      "label": "Jupiter Lock",
+      "lock_type": "NON_CANCELABLE_LOCK",
+      "exclude_from_whale_concentration": true,
+      "note": "Non-cancelable time-locked vault."
+    },
+    "strmRqUCoQUgGUan5YhzUZa6KqdzwX5L6FpUxfmKg5m": {
+      "label": "Streamflow Vesting",
+      "lock_type": "REVOCABLE_LOCK",
+      "exclude_from_whale_concentration": false,
+      "note": "Revocable/cancelable vesting stream; treated as Revocable Lock rather than permanent burn."
+    }
+  },
+  "cex_label_keywords": [
+    "binance",
+    "coinbase",
+    "kraken",
+    "okx",
+    "bybit",
+    "kucoin",
+    "gate.io",
+    "mexc",
+    "bitget",
+    "robinhood",
+    "crypto.com",
+    "upbit",
+    "htx",
+    "cex"
+  ],
+  "amm_label_keywords": [
+    "raydium",
+    "orca",
+    "meteora",
+    "pumpswap",
+    "pump.fun",
+    "whirlpool",
+    "liquidity",
+    "pool",
+    "vault",
+    "amm"
+  ],
+  "regulated_issuers": {
+    "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo": {
+      "symbol": "PYUSD",
+      "issuer": "Paxos Trust Company, LLC",
+      "regulator": "NYDFS Regulated Stablecoin",
+      "context_type": "REGULATED_ISSUER",
+      "note": "Custodial controls (PermanentDelegate, Freeze, Mint, ConfidentialTransfer) reflect regulated fiat-backed stablecoin compliance obligations, distinct from anonymous long-tail rug vectors."
+    },
+    "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": {
+      "symbol": "USDC",
+      "issuer": "Circle Internet Financial",
+      "regulator": "Regulated Fiat-Backed Stablecoin",
+      "context_type": "REGULATED_ISSUER",
+      "note": "Active Mint/Freeze authorities reflect regulated fiat-backed stablecoin issuance and compliance controls."
+    },
+    "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB": {
+      "symbol": "USDT",
+      "issuer": "Tether Limited",
+      "regulator": "Fiat-Backed Stablecoin Issuer",
+      "context_type": "REGULATED_ISSUER",
+      "note": "Active Mint/Freeze authorities reflect centralized fiat-backed stablecoin operations."
+    }
+  }
+}

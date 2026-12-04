@@ -1,0 +1,43 @@
+policy_version: "soltail.policy.v1.0.0"
+effective_date_utc: "2026-12-03"
+allowed_states:
+  - OBSERVED_RISK
+  - NO_SIGNAL_IN_WINDOW
+  - INSUFFICIENT_DATA
+  - NOT_EVALUATED
+
+invariants:
+  never_safe_on_incomplete_data: true
+  never_substitute_fdv_for_null_market_cap: true
+  descriptive_behavioral_only: true
+  sybil_lower_bound_caveat: "Holder concentration represents a strict lower bound due to multi-wallet Sybil fragmentation."
+
+thresholds:
+  liquidity:
+    min_healthy_reserve_usd: 250000.0
+    low_reserve_usd: 50000.0
+    min_liq_to_fdv_pct: 0.25
+    warn_liq_to_fdv_pct: 1.0
+    max_pool_price_dispersion_pct: 2.5
+    min_quote_share_ratio: 0.20
+  holders:
+    high_top1_pct: 35.0
+    high_top10_adjusted_pct: 55.0
+    high_top20_pct: 75.0
+  exit_quotes:
+    warn_impact_500_pct: 2.0
+    high_impact_2500_pct: 5.0
+    high_impact_10000_pct: 12.0
+  behavioral:
+    elevated_vol_to_liq_ratio: 25.0
+    stagnant_vol_to_liq_ratio: 0.02
+    elevated_anomalous_trades_pct: 15.0
+    severe_drawdown_24h_pct: 18.0
+  token_2022:
+    warn_transfer_fee_bps: 100
+    high_transfer_fee_bps: 500
+
+dex_compatibility_notes:
+  raydium_amm_v4: "Raydium AMM v4 does not support Token-2022 mints."
+  raydium_cpmm_clmm: "Raydium CPMM/CLMM support a restricted allowlist of 5 Token-2022 extensions (TransferFee, MetadataPointer, TokenMetadata, InterestBearing, ScaledUIAmount)."
+  orca_whirlpools: "Orca Whirlpools enforces strict extension allowlists; TransferHook accounts may fail or require extra metas (see Orca #1372)."

@@ -1,0 +1,181 @@
+{
+  "snapshot_id": "archetype_bonding_curve_incomplete",
+  "archetype": "INCOMPLETE_COVERAGE",
+  "label": "STONK (Pre-Graduation Bonding Curve) \u2014 INCOMPLETE_COVERAGE",
+  "snapshot": {
+    "schema_version": "soltail.snapshot.v1",
+    "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+    "captured_at_utc": "2026-12-04T01:17:28+00:00",
+    "sol_benchmark": {
+      "source_tier": "coingecko_public",
+      "endpoint": "/simple/price?ids=solana",
+      "sol_price_usd": 69.43,
+      "sol_24h_vol_usd": 9560113583.19573,
+      "sol_24h_change_pct": -1.9043632991581128
+    },
+    "token_data": {
+      "source_tier": "coingecko_onchain_public",
+      "endpoint": "/networks/solana/tokens/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx?include=top_pools&include_composition=true",
+      "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+      "name": "STONK",
+      "symbol": "STONK",
+      "decimals": 9,
+      "coingecko_coin_id": "stonk-3",
+      "price_usd": 0.05662404603,
+      "fdv_usd": 43140805.6418965,
+      "market_cap_usd": null,
+      "total_reserve_usd": null,
+      "top_pool_quote_liquidity_usd": 384642.57622115617,
+      "launchpad_details": {
+        "completed": false,
+        "graduation_percentage": 42.0
+      },
+      "volume_24h_usd": 22229144.5649644,
+      "gt_score": null
+    },
+    "token_info": {
+      "source_tier": "coingecko_onchain_public",
+      "endpoint": "/networks/solana/tokens/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx/info",
+      "gt_score": 72.02357142857142,
+      "gt_score_details": {
+        "pool": 74.286,
+        "transaction": 100.0,
+        "creation": 100.0,
+        "info": 100.0,
+        "holders": 81.25
+      },
+      "gt_verified": true,
+      "is_honeypot": "unknown",
+      "mint_authority_cg": "no",
+      "freeze_authority_cg": "no",
+      "holders_count": 116643,
+      "holders_distribution_pct": {
+        "top_10": 20.8132,
+        "11_20": 10.1895,
+        "21_40": 10.7614,
+        "rest": 58.2359
+      },
+      "websites": [
+        "https://www.stonkfun.xyz"
+      ],
+      "categories": [
+        "Defi"
+      ]
+    },
+    "pools": [],
+    "ohlcv_candles": [],
+    "pool_trades": {},
+    "liquidity_events": {},
+    "top_holders_cg": {
+      "available": false,
+      "reason": "requires_analyst_tier",
+      "endpoint": "/networks/solana/tokens/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx/top_holders",
+      "holders": []
+    },
+    "mint_inspection": {
+      "rpc_endpoint": "https://api.mainnet-beta.solana.com",
+      "slot": 477185911,
+      "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+      "owner_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "token_standard": "SPL_TOKEN",
+      "is_token_2022": false,
+      "mint_authority": null,
+      "freeze_authority": null,
+      "is_initialized": true,
+      "decimals": 9,
+      "total_supply_ui": 761866248.8349304,
+      "mint_authority_revoked": true,
+      "freeze_authority_revoked": true,
+      "extensions_list": [],
+      "token_2022": {
+        "extensions_count": 0,
+        "extensions": [],
+        "permanent_delegate": null,
+        "mint_close_authority": null,
+        "default_account_state": null,
+        "pausable_present": false,
+        "pausable_paused": false,
+        "confidential_transfer_present": false,
+        "non_transferable": false,
+        "transfer_fee": {
+          "present": false
+        },
+        "transfer_hook": {
+          "present": false
+        },
+        "metadata_pointer_present": false,
+        "token_metadata_present": false
+      },
+      "authority_governance": {}
+    },
+    "solana_holders_rpc": {
+      "error": "Solana RPC getTokenLargestAccounts failed across endpoints: HTTP 429 fetching https://solana-rpc.publicnode.com",
+      "top_balances_ui": []
+    },
+    "jupiter_exit_quotes": {
+      "available": false,
+      "reason": "pre_graduation_bonding_curve",
+      "tiers": []
+    },
+    "coverage_ledger": {
+      "total_probes": 2,
+      "counts": {
+        "OK": 0,
+        "DEGRADED": 0,
+        "UNAVAILABLE": 2,
+        "NOT_APPLICABLE": 0
+      },
+      "entries": [
+        {
+          "domain": "liquidity",
+          "source": "coingecko_onchain_token",
+          "status": "UNAVAILABLE",
+          "endpoint": "",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:17:30+00:00",
+          "reason": "pre_graduation_bonding_curve"
+        },
+        {
+          "domain": "exit_quote",
+          "source": "jupiter_quote_v1",
+          "status": "UNAVAILABLE",
+          "endpoint": "",
+          "tier": "",
+          "slot": null,
+          "observed_at_utc": "2026-12-04T01:17:30+00:00",
+          "reason": "no_graduated_pool"
+        }
+      ]
+    }
+  },
+  "receipt": {
+    "schema_version": "soltail.receipt.v2",
+    "canonicalization": "RFC8785-JCS",
+    "hash_algorithm": "SHA-256",
+    "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+    "snapshot_captured_at_utc": "2026-12-04T01:17:28+00:00",
+    "policy_version": "soltail.policy.v1.0.0",
+    "exclusion_registry_version": "2026.12.v1",
+    "input_snapshot_hash": "e79334b9583bb18ad77334b65161fbab96c074d52d78778d7fef04eccaf3ac6b",
+    "policy_digest": "f432efff6a4f0641eb26c1830e76ba7a14094d7168450f761b83127f039f1875",
+    "registry_digest": "909c99b55ad640a245a1fd46cde8fd2ce8ad5af84a32aaebb8411545c676d3bf",
+    "deterministic_output_hash": "106eb8bb29714779f299319ebc91d807b271922de674bcd7e29822c9efcbd0d3",
+    "prev_receipt_hash": "2a28aad7950eea873d8ce9097eafddb9c77f34d680280d785430ceacfa84833b",
+    "receipt_hash": "39c3238dce31465f37368e5287d8d559ac078cb9a827997ec44971564efdd347",
+    "signature": {
+      "algorithm": "Ed25519",
+      "rfc": "RFC8032",
+      "key_origin": "ephemeral_session",
+      "public_key_hex": "c057349b62b3b4b29ad84a5380ea67ab9fb48e4e87b88b493bbcb0b1bc0b468d",
+      "signature_hex": "d42e443e5ffe20b8a884b0e763af5463fe008cdfe234150f8d9152d46a31eb8ea7e610bda2e579be2600506ca741241d74493b60580676141b312e5601886207"
+    },
+    "solana_memo_anchor": {
+      "program_id": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+      "memo_utf8": "soltail:v2:39c3238dce31465f37368e5287d8d559ac078cb9a827997ec44971564efdd347",
+      "hash_bytes_len": 32,
+      "coingecko_data_onchain": false,
+      "compliance_note": "Anchors ONLY the opaque 32-byte SHA-256 receipt digest; zero CoinGecko market/onchain data is written on-chain."
+    }
+  }
+}

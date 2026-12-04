@@ -1,20 +1,24 @@
-name: CI
+name: SolTail Guard v2.0 CI (Deterministic Replay + Ed25519 + Claim Verifier)
 
 on:
   push:
-    branches: [main]
+    branches: ["main"]
   pull_request:
-    branches: [main]
+    branches: ["main"]
 
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
       - name: Install package and dev dependencies
-        run: pip install -e ".[dev]"
-      - name: Run unit and WSGI test suite
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Run full deterministic test suite (strict warnings)
         run: pytest -v -W error
+      - name: Verify 30s Judge CLI offline replay on PYUSD Token-2022 snapshot
+        run: soltail-guard replay --snapshot snapshots/pyusd_regulated_t22.json

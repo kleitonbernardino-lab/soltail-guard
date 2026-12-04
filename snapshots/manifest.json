@@ -1,0 +1,361 @@
+{
+  "schema_version": "soltail.snapshots.manifest.v1",
+  "total_snapshots": 25,
+  "snapshots": [
+    {
+      "id": "pyusd_regulated_t22",
+      "archetype": "REGULATED_TOKEN_2022",
+      "symbol": "PYUSD",
+      "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+      "token_standard": "TOKEN_2022",
+      "overall_state": "OBSERVED_RISK",
+      "overall_label": "OBSERVED_ELEVATED_SIGNALS",
+      "technical_posture": [
+        "CUSTODIAL",
+        "MUTABLE",
+        "OPACO"
+      ],
+      "deterministic_output_hash": "9c00e2c11b067a87e8452e58a6519b686b94ca47681b457d57f4ccef5640d76f",
+      "receipt_hash": "28b80b2f18173c32ed6e029df4b3ebb48b7121bec0ec977c9aa388be96b0c672"
+    },
+    {
+      "id": "jup_graduated_clean",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "JUP",
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "OBSERVED_RISK",
+      "overall_label": "OBSERVED_HIGH_RISK",
+      "technical_posture": [
+        "BENIGN"
+      ],
+      "deterministic_output_hash": "0ce808e25c46b4efa83754c19163614a66839db7447bfd34e65646d45126eb0f",
+      "receipt_hash": "0c8caaf0343eae6272343b6610dd331e6447ecd9598a6a62ba367883fa3e012c"
+    },
+    {
+      "id": "archetype_bonding_curve_incomplete",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "STONK",
+      "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "INSUFFICIENT_DATA",
+      "overall_label": "INCOMPLETE_COVERAGE",
+      "technical_posture": [
+        "BENIGN"
+      ],
+      "deterministic_output_hash": "106eb8bb29714779f299319ebc91d807b271922de674bcd7e29822c9efcbd0d3",
+      "receipt_hash": "39c3238dce31465f37368e5287d8d559ac078cb9a827997ec44971564efdd347"
+    },
+    {
+      "id": "usdc_regulated_spl",
+      "archetype": "REGULATED_TOKEN_2022",
+      "symbol": "USDC",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "OBSERVED_RISK",
+      "overall_label": "OBSERVED_ELEVATED_SIGNALS",
+      "technical_posture": [
+        "CUSTODIAL",
+        "MUTABLE"
+      ],
+      "deterministic_output_hash": "f6b65af8b2ac3f26f4fc11188eb10baf6391ca169e9d602f3ce072f3ff8a079d",
+      "receipt_hash": "94943f3108979bc15b1fdf0686e91def159ea3957af4fe75c26a3b718ecbb1a1"
+    },
+    {
+      "id": "usdt_regulated_spl",
+      "archetype": "REGULATED_TOKEN_2022",
+      "symbol": "USDT",
+      "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "OBSERVED_RISK",
+      "overall_label": "OBSERVED_ELEVATED_SIGNALS",
+      "technical_posture": [
+        "CUSTODIAL",
+        "MUTABLE"
+      ],
+      "deterministic_output_hash": "f72a58b077bebc90d258a3944925c0ed6fc30eda82041734f61e2ce6f51e900f",
+      "receipt_hash": "337d3d91403dec6570819014d0c26d8b5ff9f79b062e6137799f84d4e6e5bd94"
+    },
+    {
+      "id": "bome_memecoin",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "BOME",
+      "mint": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "INSUFFICIENT_DATA",
+      "overall_label": "INCOMPLETE_COVERAGE",
+      "technical_posture": [
+        "BENIGN"
+      ],
+      "deterministic_output_hash": "235612970f568116a151a2522c10d2a6cded3469d319d7b967f398e9c4c6b4de",
+      "receipt_hash": "668c72c41f458835386cb814623b16a3c8ea450123baf57753566e742c97496a"
+    },
+    {
+      "id": "bonk_graduated_clean",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "Bonk",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "INSUFFICIENT_DATA",
+      "overall_label": "INCOMPLETE_COVERAGE",
+      "technical_posture": [
+        "BENIGN"
+      ],
+      "deterministic_output_hash": "21bb459c5dd7893157aa3507e3259be49356a6875be3b9b16446fb5b07393ec6",
+      "receipt_hash": "a4385d627fe405f3eccc7680dd78dfa8a439c05be2f0c2a73c2da63211be4f35"
+    },
+    {
+      "id": "drift_defi_token",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "DRIFT",
+      "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "OBSERVED_RISK",
+      "overall_label": "OBSERVED_HIGH_RISK",
+      "technical_posture": [
+        "BENIGN"
+      ],
+      "deterministic_output_hash": "8c367f5e504c90da6c1e9d0001b5b26e25ffb8539cd5708098e34a8e3c334864",
+      "receipt_hash": "4e1473ec1e6ed0635d0dd0f2b1aadbfe17c35aad637f4626895299cc9c54aed1"
+    },
+    {
+      "id": "hnt_depin_token",
+      "archetype": "GRADUATED_CLEAN",
+      "symbol": "HNT",
+      "mint": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "OBSERVED_RISK",
+      "overall_label": "OBSERVED_HIGH_RISK",
+      "technical_posture": [
+        "MUTABLE"
+      ],
+      "deterministic_output_hash": "448ffb42e7250444bab0936a2508d2dbca53a554a35c45bfc3762424de6e3c28",
+      "receipt_hash": "c986d2bfa16ae4d8c4dc6431115260b6c41dc40701b3753d54cd668e29fdce64"
+    },
+    {
+      "id": "jitosol_liquid_staking",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "JitoSOL",
+      "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "OBSERVED_RISK",
+      "overall_label": "OBSERVED_HIGH_RISK",
+      "technical_posture": [
+        "MUTABLE"
+      ],
+      "deterministic_output_hash": "348a4048af8b3433db6bc591642968bc7335cb03af31e150bd0670e73c203548",
+      "receipt_hash": "e3e18174c1503f95e6d873cc25cf02f4e7969ba550b2d0c4faf262b4c44ae5f1"
+    },
+    {
+      "id": "jto_graduated_clean",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "JTO",
+      "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "INSUFFICIENT_DATA",
+      "overall_label": "INCOMPLETE_COVERAGE",
+      "technical_posture": [
+        "BENIGN"
+      ],
+      "deterministic_output_hash": "507d01d9709b8c919e504cb24a64262b76e1fa8c819100e493d1709b9a39a4d2",
+      "receipt_hash": "80558511f006d38db135fe3868bf8f96ca413098c7ddbcb7ef520202539c7970"
+    },
+    {
+      "id": "kmno_defi_token",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "KMNO",
+      "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "INSUFFICIENT_DATA",
+      "overall_label": "INCOMPLETE_COVERAGE",
+      "technical_posture": [
+        "BENIGN"
+      ],
+      "deterministic_output_hash": "6c4fd39f44e54f0970a5dc1a1ee7c0dbb937a04428c96d7c9aab263eba43f719",
+      "receipt_hash": "79257a0f2d8e141ecc05625ae6e9a1521ffa743a605f10fb131f45daa5e41dac"
+    },
+    {
+      "id": "live_longtail_01_raydium",
+      "archetype": "OBSERVABLE_RISK",
+      "symbol": "BB84",
+      "mint": "BB843oCDKgqZyQXiGfF5RAHF1ZYsEBQx8oxGq5dPZqHq",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "OBSERVED_RISK",
+      "overall_label": "OBSERVED_HIGH_RISK",
+      "technical_posture": [
+        "BENIGN"
+      ],
+      "deterministic_output_hash": "80c9aa94fbb37bcf2cc5f1d81ed99e5ca180b765b734493c207b698020efc1d6",
+      "receipt_hash": "090d2c16f5ee721b98ed5a6faeecc3b75768bbaf14caacb68634dbbe66febb45"
+    },
+    {
+      "id": "live_longtail_02_pumpswap",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "QI",
+      "mint": "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ",
+      "token_standard": "TOKEN_2022",
+      "overall_state": "INSUFFICIENT_DATA",
+      "overall_label": "INCOMPLETE_COVERAGE",
+      "technical_posture": [
+        "BENIGN"
+      ],
+      "deterministic_output_hash": "557d80d197384783789838d81e433390c6f73575e658542bb05fcbc7db34f187",
+      "receipt_hash": "70f1f15378827bfeff9cde871176b260edcc8b04f6bcb24969468f98cb896b46"
+    },
+    {
+      "id": "live_longtail_03_pumpswap",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "PQC",
+      "mint": "7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh",
+      "token_standard": "TOKEN_2022",
+      "overall_state": "OBSERVED_RISK",
+      "overall_label": "OBSERVED_HIGH_RISK",
+      "technical_posture": [
+        "BENIGN"
+      ],
+      "deterministic_output_hash": "b5afa6e360c919a12b570451a1ea86e29acd451d0ccbaaff503d2738ec4d8f41",
+      "receipt_hash": "4549aad4abc54909b693207165cc3ade9e88924c60cd63fae899cbbc5acf20fe"
+    },
+    {
+      "id": "live_longtail_04_meteora",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "STONK",
+      "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "INSUFFICIENT_DATA",
+      "overall_label": "INCOMPLETE_COVERAGE",
+      "technical_posture": [
+        "BENIGN"
+      ],
+      "deterministic_output_hash": "96858f05d10863ac0dbcbae6ffd2d71da9060296a6f10010c59218a30be9ae15",
+      "receipt_hash": "2a28aad7950eea873d8ce9097eafddb9c77f34d680280d785430ceacfa84833b"
+    },
+    {
+      "id": "mew_memecoin",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "MEW",
+      "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "INSUFFICIENT_DATA",
+      "overall_label": "INCOMPLETE_COVERAGE",
+      "technical_posture": [
+        "BENIGN"
+      ],
+      "deterministic_output_hash": "0d248054ba7a30efe7f83af6a83c30a479e771a56551609d71fbb38ccc23d652",
+      "receipt_hash": "78f989c1c497d545d46f0b57585a2b5f8bc2df8c1bd508d709f59a7eae94e130"
+    },
+    {
+      "id": "msol_liquid_staking",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "mSOL",
+      "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "OBSERVED_RISK",
+      "overall_label": "OBSERVED_HIGH_RISK",
+      "technical_posture": [
+        "MUTABLE"
+      ],
+      "deterministic_output_hash": "cb5764c1e521c168cc2544169ef45d895f77b3a54720e1f171a24c6d4bfff14b",
+      "receipt_hash": "8b80ecbef2a0617a4251c24820e84eeb1896cbd270d72f70f8ff45450add5801"
+    },
+    {
+      "id": "orca_graduated_clean",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "ORCA",
+      "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "OBSERVED_RISK",
+      "overall_label": "OBSERVED_HIGH_RISK",
+      "technical_posture": [
+        "MUTABLE"
+      ],
+      "deterministic_output_hash": "7c73ef03779c50007ea134e2cbc54f79aa3a77fa221a3c8b106785b2ed08ec5f",
+      "receipt_hash": "e1c86713a53d6406069c12ad6c2a96088fd03eabcce561c75019268da9857cf6"
+    },
+    {
+      "id": "popcat_memecoin",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "POPCAT",
+      "mint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "INSUFFICIENT_DATA",
+      "overall_label": "INCOMPLETE_COVERAGE",
+      "technical_posture": [
+        "BENIGN"
+      ],
+      "deterministic_output_hash": "51d81e0d556a6c60cbacf972a42da7deb06fedece82d41bf4632da662a868e95",
+      "receipt_hash": "8c2ae3a68d85ce90fb5c760d35e7eebaffb2decbf0f6122df5249028aa88abab"
+    },
+    {
+      "id": "pyth_graduated_clean",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "PYTH",
+      "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "OBSERVED_RISK",
+      "overall_label": "OBSERVED_HIGH_RISK",
+      "technical_posture": [
+        "BENIGN"
+      ],
+      "deterministic_output_hash": "5c4b5d71d1f6dc46b555f3b84cf2e4ce2cb434f554b8c58be06251884a48b02e",
+      "receipt_hash": "37c6b2828abb22e453ae3110e6f07de683fd85d48031d2a381372a50e7a353b3"
+    },
+    {
+      "id": "ray_graduated_clean",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "RAY",
+      "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "INSUFFICIENT_DATA",
+      "overall_label": "INCOMPLETE_COVERAGE",
+      "technical_posture": [
+        "BENIGN"
+      ],
+      "deterministic_output_hash": "4fb8b58f423746a259c22657b0e3155a4f03a42ba79c93c6ef9aaec5dc823726",
+      "receipt_hash": "fdf91a9baca271219157f326c3634ba94cca4330bdd5cda20a7fa9b0e5cd4ced"
+    },
+    {
+      "id": "render_depin_token",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "RENDER",
+      "mint": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "OBSERVED_RISK",
+      "overall_label": "OBSERVED_HIGH_RISK",
+      "technical_posture": [
+        "CUSTODIAL",
+        "MUTABLE"
+      ],
+      "deterministic_output_hash": "e26cb58f337a11881d924d87a433acfebd8c4dc3daf6ddff9a8fa65c052f7f15",
+      "receipt_hash": "f4b9ecba39fb2391fa919b15cdd7b28437d04fe958773f9323ddbe86409792ea"
+    },
+    {
+      "id": "w_wormhole_token",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "W",
+      "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "INSUFFICIENT_DATA",
+      "overall_label": "INCOMPLETE_COVERAGE",
+      "technical_posture": [
+        "BENIGN"
+      ],
+      "deterministic_output_hash": "5f169597b800cf5c778ba752e0268c17e3482e5e7b54825c33f4d032f312be6c",
+      "receipt_hash": "2c71e6f015f684ddefe7bf76492154fc6d7233e84a35fee89083472d2db256fa"
+    },
+    {
+      "id": "wif_graduated_clean",
+      "archetype": "INCOMPLETE_COVERAGE",
+      "symbol": "$WIF",
+      "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "token_standard": "SPL_TOKEN",
+      "overall_state": "INSUFFICIENT_DATA",
+      "overall_label": "INCOMPLETE_COVERAGE",
+      "technical_posture": [
+        "BENIGN"
+      ],
+      "deterministic_output_hash": "da17e06ffbd7aed9516193096292fe45e0801fb9f8ecd0ac01f1b5e0ee46d2cb",
+      "receipt_hash": "98f639821696a3dc64bbede145b01b4d299451540e16d1a448977015b21fec09"
+    }
+  ]
+}
