@@ -263,18 +263,18 @@
     "policy_digest": "f432efff6a4f0641eb26c1830e76ba7a14094d7168450f761b83127f039f1875",
     "registry_digest": "909c99b55ad640a245a1fd46cde8fd2ce8ad5af84a32aaebb8411545c676d3bf",
     "deterministic_output_hash": "0ce808e25c46b4efa83754c19163614a66839db7447bfd34e65646d45126eb0f",
-    "prev_receipt_hash": "337d3d91403dec6570819014d0c26d8b5ff9f79b062e6137799f84d4e6e5bd94",
-    "receipt_hash": "0c8caaf0343eae6272343b6610dd331e6447ecd9598a6a62ba367883fa3e012c",
+    "prev_receipt_hash": "156a287ed3cc766849a739416580074775165edd8c8ac1aba22d7fe2529be9f8",
+    "receipt_hash": "83367a793ff07c89685f521640b68c128d256bf51652ebcc61cdbe88dfb1fb12",
     "signature": {
       "algorithm": "Ed25519",
       "rfc": "RFC8032",
       "key_origin": "ephemeral_session",
-      "public_key_hex": "7eb4a3f1f1ff77d16c5c7bc2c82c7c900d9d153299a55e8e1783fdb72558ee0f",
-      "signature_hex": "b5202149d4a00bed56a016bcf7051aa456b01430f7d76d55e04aca2277d0b05d7f3734f4a96eaf923556b6ab25046bf3a6f5f979aa8744a765a0b24ed54e9f09"
+      "public_key_hex": "c8b9f4cead516924bee0b5591df8e8608e889429c9f9a202cecaa79aa8ee467a",
+      "signature_hex": "c2389a51f3807dc9a180808673527a6540bf6725fbe7ea94f941e86e9c7f23882063ff88b62d22979bedf8974dbb115b096ecdb4acb07e0205815b1e85cab808"
     },
     "solana_memo_anchor": {
       "program_id": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
-      "memo_utf8": "soltail:v2:0c8caaf0343eae6272343b6610dd331e6447ecd9598a6a62ba367883fa3e012c",
+      "memo_utf8": "soltail:v2:83367a793ff07c89685f521640b68c128d256bf51652ebcc61cdbe88dfb1fb12",
       "hash_bytes_len": 32,
       "coingecko_data_onchain": false,
       "compliance_note": "Anchors ONLY the opaque 32-byte SHA-256 receipt digest; zero CoinGecko market/onchain data is written on-chain."

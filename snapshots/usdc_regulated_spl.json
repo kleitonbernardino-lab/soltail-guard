@@ -599,19 +599,19 @@
     "input_snapshot_hash": "c62ad748a72b56961583eecb53bfce261beb5f17c7a54ef79cdd522742bcb669",
     "policy_digest": "f432efff6a4f0641eb26c1830e76ba7a14094d7168450f761b83127f039f1875",
     "registry_digest": "909c99b55ad640a245a1fd46cde8fd2ce8ad5af84a32aaebb8411545c676d3bf",
-    "deterministic_output_hash": "f6b65af8b2ac3f26f4fc11188eb10baf6391ca169e9d602f3ce072f3ff8a079d",
-    "prev_receipt_hash": "39c3238dce31465f37368e5287d8d559ac078cb9a827997ec44971564efdd347",
-    "receipt_hash": "94943f3108979bc15b1fdf0686e91def159ea3957af4fe75c26a3b718ecbb1a1",
+    "deterministic_output_hash": "a53a8f7a4c9b19b4dd94fae8383dc15482b6f5dbccd13ff3d2a0ee0b2730e522",
+    "prev_receipt_hash": "ca9d5948abdbd16f52298893ab282e90408addeeafd4c8d3a8bd71e916054e05",
+    "receipt_hash": "f482ecad1450f2c3374f727a4ce3d6da0e709437b41e3817d24cf74e2b519df1",
     "signature": {
       "algorithm": "Ed25519",
       "rfc": "RFC8032",
       "key_origin": "ephemeral_session",
-      "public_key_hex": "7eb4a3f1f1ff77d16c5c7bc2c82c7c900d9d153299a55e8e1783fdb72558ee0f",
-      "signature_hex": "5c3526aa45d58c00afba6fc9a2097af99029a4692bdeb3be96800753a712f8cd440e3846dc690572c8238e7c5b9d75a67bb8bc9171c60fbc784264f0bb598b0e"
+      "public_key_hex": "c8b9f4cead516924bee0b5591df8e8608e889429c9f9a202cecaa79aa8ee467a",
+      "signature_hex": "f949423ffaf14b9899012eeac9706a62f2efcb3766d5214fc250cbacd081b6530aee5cae78f7c80513b0a9643fb73d7be975d90a99cd4db1b3444eee07922903"
     },
     "solana_memo_anchor": {
       "program_id": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
-      "memo_utf8": "soltail:v2:94943f3108979bc15b1fdf0686e91def159ea3957af4fe75c26a3b718ecbb1a1",
+      "memo_utf8": "soltail:v2:f482ecad1450f2c3374f727a4ce3d6da0e709437b41e3817d24cf74e2b519df1",
       "hash_bytes_len": 32,
       "coingecko_data_onchain": false,
       "compliance_note": "Anchors ONLY the opaque 32-byte SHA-256 receipt digest; zero CoinGecko market/onchain data is written on-chain."

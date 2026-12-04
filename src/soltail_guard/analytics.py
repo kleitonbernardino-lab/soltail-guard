@@ -75,18 +75,18 @@ def compute_ohlcv_metrics(candles: list[dict[str, float]]) -> dict[str, Any]:
             if dd > max_dd:
                 max_dd = dd
 
-    total_vol = sum(max(0.0, c.get("volume", 0.0)) for c in candles)
+    total_vol = math.fsum(max(0.0, c.get("volume", 0.0)) for c in candles)
     vwap = (
-        sum(((c["high"] + c["low"] + c["close"]) / 3.0) * max(0.0, c.get("volume", 0.0)) for c in candles) / total_vol
+        math.fsum(((c["high"] + c["low"] + c["close"]) / 3.0) * max(0.0, c.get("volume", 0.0)) for c in candles) / total_vol
         if total_vol > 0
         else closes[-1]
     )
     return {
         "available": True,
         "candles_count": len(candles),
-        "high_24h": max(highs) if highs else closes[-1],
-        "low_24h": min(lows) if lows else closes[-1],
-        "vwap_24h": vwap,
+        "high_24h": round(max(highs) if highs else closes[-1], 10),
+        "low_24h": round(min(lows) if lows else closes[-1], 10),
+        "vwap_24h": round(vwap, 10),
         "realized_vol_24h_pct": round(vol_24h_pct, 2),
         "max_drawdown_24h_pct": round(max_dd * 100.0, 2),
     }
