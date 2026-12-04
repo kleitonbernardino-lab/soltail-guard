@@ -25,7 +25,11 @@ FORBIDDEN_UNPROVABLE_PHRASES: tuple[str, ...] = (
 )
 
 SAFE_CLAIM_RE = re.compile(r"\b(is\s+safe|100%\s+safe|low\s+risk|no\s+risk|completely\s+clean)\b", re.IGNORECASE)
-RULE_ID_RE = re.compile(r"\b(?:AUTH|T22|LIQ|EXIT|HOLD|BEH)-\d{2}\b")
+RULE_ID_RE = re.compile(r"\b[A-Z][A-Z0-9]{2,5}-\d{2}\b")
+OVERALL_NO_SIGNAL_RE = re.compile(
+    r"(?:overall[^.\n]{0,30}\bNO_SIGNAL_IN_WINDOW\b|\bNO_SIGNAL_IN_WINDOW\b[^.\n]{0,20}\boverall\b)",
+    re.IGNORECASE,
+)
 PCT_NUM_RE = re.compile(r"(?<![A-Za-z0-9_])(-?\d+(?:\.\d+)?)\s*%")
 USD_NUM_RE = re.compile(r"\$([0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]+)?|[0-9]+(?:\.[0-9]+)?)")
 STATE_TOKEN_RE = re.compile(
@@ -165,6 +169,15 @@ def verify_narrative_claims(
             {
                 "code": "SAFE_INVARIANT_BREACH",
                 "detail": f"Narrative claims safe/low-risk while overall_state={overall_state} and incomplete_domains={verd.get('incomplete_critical_domains')}.",
+            }
+        )
+
+    # 2b. Never claim overall NO_SIGNAL_IN_WINDOW when overall_state disagrees
+    if overall_state != STATE_NO_SIGNAL and OVERALL_NO_SIGNAL_RE.search(text):
+        violations.append(
+            {
+                "code": "OVERALL_STATE_CONTRADICTION",
+                "detail": f"Narrative claims overall NO_SIGNAL_IN_WINDOW while deterministic overall_state={overall_state}.",
             }
         )
 

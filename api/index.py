@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import sys
+import time
+from collections import deque
 from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import parse_qs
@@ -20,6 +22,57 @@ from soltail_guard.rules_engine import GECKOTERMINAL_ATTRIBUTION  # noqa: E402
 from soltail_guard.verifier import verify_narrative_claims  # noqa: E402
 
 MAX_BODY_BYTES = 512 * 1024
+_RATE_WINDOW_SEC = 60.0
+_RATE_MAX_LIVE_REQS = 24
+_RATE_BUCKETS: dict[str, deque[float]] = {}
+
+_SEC_HEADERS: list[tuple[str, str]] = [
+    ("X-Content-Type-Options", "nosniff"),
+    ("X-Frame-Options", "DENY"),
+    ("Referrer-Policy", "no-referrer"),
+    ("Permissions-Policy", "geolocation=(), microphone=(), camera=()"),
+    (
+        "Content-Security-Policy",
+        "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'",
+    ),
+]
+
+
+def _check_rate_limit(environ: dict[str, Any]) -> bool:
+    """In-memory defensive sliding-window limiter for live upstream routes."""
+    xff = str(environ.get("HTTP_X_FORWARDED_FOR") or "").split(",")[0].strip()
+    client_ip = xff or str(environ.get("REMOTE_ADDR") or "local")
+    now = time.monotonic()
+    q = _RATE_BUCKETS.get(client_ip)
+    if q is None:
+        if len(_RATE_BUCKETS) > 1024:
+            _RATE_BUCKETS.clear()
+        q = deque()
+        _RATE_BUCKETS[client_ip] = q
+    while q and (now - q[0]) > _RATE_WINDOW_SEC:
+        q.popleft()
+    if len(q) >= _RATE_MAX_LIVE_REQS:
+        return False
+    q.append(now)
+    return True
+
+
+def _sanitize_public_audit(payload: dict[str, Any]) -> dict[str, Any]:
+    """Strip internal upstream URLs/paths from public HTTP payloads while preserving verification hashes."""
+    if not isinstance(payload, dict):
+        return payload
+    out = dict(payload)
+    if "execution_trace" in out and isinstance(out["execution_trace"], list):
+        out["execution_trace"] = [
+            {
+                "step": t.get("step"),
+                "stage": f"stage_{t.get('step')}",
+                "status": t.get("status"),
+                "elapsed_ms": t.get("elapsed_ms"),
+            }
+            for t in out["execution_trace"]
+        ]
+    return out
 
 HTML_PAGE = r"""<!DOCTYPE html>
 <html lang="en">
@@ -114,28 +167,28 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <div class="brand-wrap">
     <div class="logo-dot"></div>
     <div class="brand">SolTail Guard</div>
-    <span class="ver">v2.1.0 POLYGLOT</span>
+    <span class="ver">v2.1</span>
   </div>
   <div class="badges">
     <a class="badge" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a>
     <a class="badge" href="https://www.geckoterminal.com" target="_blank" rel="noopener">On-chain data provided by GeckoTerminal</a>
-    <span class="badge sol">Solana RPC + Token-2022 2nd-Hop BPF</span>
-    <a class="badge mcp" href="/api/tools" target="_blank">MCP v2 (/api/mcp)</a>
+    <span class="badge sol">Solana Mainnet</span>
+    <a class="badge mcp" href="/api/tools" target="_blank">MCP (/api/mcp)</a>
   </div>
 </header>
 <div class="ticker">
-  <div id="macroTicker">Initializing 4-layer deterministic forensics engine...</div>
-  <div><strong>Invariants:</strong> 4-State Coverage Ledger &bull; Never SAFE on incomplete data &bull; RFC 8785 JCS + Ed25519</div>
+  <div id="macroTicker">Initializing deterministic forensics console...</div>
+  <div><strong>Verification:</strong> Deterministic 4-State Engine &bull; Coverage Ledger &bull; Ed25519 Signed Receipts</div>
 </div>
 
 <main>
   <nav class="tabs">
-    <button class="tab-btn active" onclick="switchTab('forensics', this)">1. 4-Block Forensic Audit</button>
-    <button class="tab-btn" onclick="switchTab('replay', this)">2. 30s Judge Offline Replay (25 Snapshots)</button>
-    <button class="tab-btn" onclick="switchTab('discovery', this)">3. Long-Tail Discovery (Megafilter)</button>
-    <button class="tab-btn" onclick="switchTab('compare', this)">4. Head-to-Head Compare</button>
-    <button class="tab-btn" onclick="switchTab('treasury', this)">5. Solana / Squads Treasury</button>
-    <button class="tab-btn" onclick="switchTab('agent', this)">6. Agent, Claim Verifier &amp; MCP v2</button>
+    <button class="tab-btn active" onclick="switchTab('forensics', this)">1. Forensic Audit</button>
+    <button class="tab-btn" onclick="switchTab('replay', this)">2. Offline Replay Vault (25)</button>
+    <button class="tab-btn" onclick="switchTab('discovery', this)">3. Long-Tail Discovery</button>
+    <button class="tab-btn" onclick="switchTab('compare', this)">4. Compare</button>
+    <button class="tab-btn" onclick="switchTab('treasury', this)">5. Treasury Guard</button>
+    <button class="tab-btn" onclick="switchTab('agent', this)">6. Agent, Verifier &amp; MCP</button>
   </nav>
 
   <!-- TAB 1: 4-BLOCK FORENSIC AUDIT -->
@@ -256,23 +309,12 @@ HTML_PAGE = r"""<!DOCTYPE html>
     <div class="card">
       <div class="block-hdr">
         <div>
-          <div class="block-tag">15-API Interconnection &amp; Polyglot Cross-Runtime Proof (Python + Go + TypeScript)</div>
-          <h3>Live API &amp; Polyglot Architecture Matrix (<code>GET /api/matrix</code>)</h3>
-        </div>
-        <button class="secondary" onclick="loadApiMatrix()">Inspect Live API Matrix</button>
-      </div>
-      <pre id="matrixOut">Click "Inspect Live API Matrix" to inspect all 15 CoinGecko, Solana RPC, Jupiter Quote, WebSocket G5, and Solana Memo integrations plus the Python + Go + TypeScript polyglot stack.</pre>
-    </div>
-
-    <div class="card">
-      <div class="block-hdr">
-        <div>
-          <div class="block-tag">Model Context Protocol (MCP JSON-RPC 2.0 v2)</div>
-          <h3>Native Agent Server (<code>POST /api/mcp</code> — 6 Tools)</h3>
+          <div class="block-tag">Model Context Protocol (MCP JSON-RPC 2.0)</div>
+          <h3>Agent Tool Interface (<code>POST /api/mcp</code>)</h3>
         </div>
         <button class="secondary" onclick="testMcp()">Test MCP tools/list Live</button>
       </div>
-      <pre id="mcpOut">Click "Test MCP tools/list Live" to inspect all 6 MCP v2 schemas (forensic_audit_mint, replay_snapshot, verify_receipt, scan_longtail_megafilter, compare_solana_tokens, audit_solana_treasury).</pre>
+      <pre id="mcpOut">Click "Test MCP tools/list Live" to inspect live MCP tool schemas.</pre>
     </div>
   </section>
 </main>
@@ -411,11 +453,10 @@ function renderFourBlocks(payload, modeLabel) {
     : '';
 
   document.getElementById('fourBlockContainer').innerHTML = `
-    <!-- BLOCK 1 -->
     <div class="card">
       <div class="block-hdr">
         <div>
-          <div class="block-tag">Block 1 &bull; Executive Verdict, Technical Posture vs. Regulated Context &amp; Jupiter Exit</div>
+          <div class="block-tag">Executive Summary &bull; Posture vs. Regulated Context</div>
           <h2>${esc(tok.name)} (${esc(tok.symbol)}) &mdash; <span class="mono" style="font-size:0.85rem;color:#94a3b8;">${esc(tok.mint)}</span></h2>
         </div>
         <div>
@@ -432,15 +473,15 @@ function renderFourBlocks(payload, modeLabel) {
       ${replayMatchHtml}
       <div class="grid-kpis" style="margin-top:12px;">
         <div class="kpi"><div class="lbl">Spot Price / 24h</div><div class="val">${fmtUsd(tok.price_usd)}</div><div class="meta">24h: ${tok.price_change_24h_pct ?? 'N/A'}%</div></div>
-        <div class="kpi"><div class="lbl">FDV vs Market Cap</div><div class="val">${fmtUsd(tok.fdv_usd)}</div><div class="meta">MCap: ${tok.market_cap_usd === null ? 'null (not substituted)' : fmtUsd(tok.market_cap_usd)}</div></div>
+        <div class="kpi"><div class="lbl">FDV vs Market Cap</div><div class="val">${fmtUsd(tok.fdv_usd)}</div><div class="meta">MCap: ${tok.market_cap_usd === null ? 'null' : fmtUsd(tok.market_cap_usd)}</div></div>
         <div class="kpi"><div class="lbl">DEX Reserve / Primary</div><div class="val">${fmtUsd(tok.total_reserve_usd)}</div><div class="meta">DEX: ${esc(dex.primary_dex)} | Liq/FDV: ${dex.liquidity_to_fdv_pct ?? 'N/A'}%</div></div>
-        <div class="kpi"><div class="lbl">Token Program &amp; Exts</div><div class="val">${esc(tok.token_standard)}</div><div class="meta">${(t22.extensions || []).length} extensions | slot ${t22.slot ?? 'N/A'}</div></div>
-        <div class="kpi"><div class="lbl">2nd-Hop BPF Hook</div><div class="val" style="font-size:0.82rem;">${esc(hookSummary)}</div><div class="meta">BPFLoaderUpgradeable audit</div></div>
+        <div class="kpi"><div class="lbl">Token Standard</div><div class="val">${esc(tok.token_standard)}</div><div class="meta">${(t22.extensions || []).length} extensions | slot ${t22.slot ?? 'N/A'}</div></div>
+        <div class="kpi"><div class="lbl">Program Mutability</div><div class="val" style="font-size:0.82rem;">${esc(hookSummary)}</div><div class="meta">On-chain program audit</div></div>
         <div class="kpi"><div class="lbl">GT Score / Holders</div><div class="val">${tok.gt_score ?? 'N/A'}</div><div class="meta">Raw Top-10: ${hold.raw_top10_pct ?? 'N/A'}%${hold.confidential_opacity_degraded ? ' (OPACO)' : ''}</div></div>
       </div>
       <div class="grid-2" style="margin-top:16px;">
         <div>
-          <h3>Executable Exit Liquidity (Jupiter Quote v1 &bull; maxAccounts=64)</h3>
+          <h3>Executable Exit Liquidity (Jupiter Quote)</h3>
           <div class="table-wrap">
             <table><thead><tr><th>Sell Clip</th><th>Status</th><th>Price Impact</th><th>Expected Out</th><th>AMMs</th></tr></thead><tbody>${jupRows}</tbody></table>
           </div>
@@ -452,12 +493,11 @@ function renderFourBlocks(payload, modeLabel) {
       </div>
     </div>
 
-    <!-- BLOCK 2 -->
     <div class="card" style="margin-top:16px;">
       <div class="block-hdr">
         <div>
-          <div class="block-tag">Block 2 &bull; Pure Deterministic Layer 2 Evidence Ledger (${esc(asm.policy_version)})</div>
-          <h3>Traceable Rules Table (4 Strict States &bull; Zero Unprovable Accusations)</h3>
+          <div class="block-tag">Forensic Evidence Ledger</div>
+          <h3>Traceable Rules Table (4 Strict States)</h3>
         </div>
         <div class="sub" style="margin:0;">
           Observed: <strong>${(verd.rule_state_counts||{}).OBSERVED_RISK || 0}</strong> &bull;
@@ -468,19 +508,18 @@ function renderFourBlocks(payload, modeLabel) {
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Rule ID</th><th>4-State</th><th>Severity</th><th>Measured Metric</th><th>Evidence &amp; Source</th><th>Epistemological Limitation</th></tr></thead>
+          <thead><tr><th>Rule ID</th><th>4-State</th><th>Severity</th><th>Measured Metric</th><th>Evidence &amp; Source</th><th>Limitation</th></tr></thead>
           <tbody>${ruleRows}</tbody>
         </table>
       </div>
-      <div class="callout" style="color:#94a3b8;"><strong>Sybil Lower-Bound Caveat:</strong> ${esc(hold.sybil_caveat)} (Registry: <code>${esc(hold.registry_version)}</code>)</div>
+      <div class="callout" style="color:#94a3b8;"><strong>Sybil Lower-Bound Caveat:</strong> ${esc(hold.sybil_caveat)}</div>
     </div>
 
-    <!-- BLOCK 3 -->
     <div class="card" style="margin-top:16px;">
       <div class="block-hdr">
         <div>
-          <div class="block-tag">Block 3 &bull; Explicit Data Quality &amp; Agave 4.5 Resilience</div>
-          <h3>Coverage Ledger (Every Missing or Degraded Source Surfaced Openly)</h3>
+          <div class="block-tag">Data Quality &amp; Coverage</div>
+          <h3>Coverage Ledger</h3>
         </div>
         <div class="sub" style="margin:0;">
           OK: <span class="pill-ok">${covCounts.OK || 0}</span> &bull;
@@ -490,16 +529,15 @@ function renderFourBlocks(payload, modeLabel) {
         </div>
       </div>
       <div class="table-wrap">
-        <table><thead><tr><th>Domain</th><th>Source</th><th>Status</th><th>Slot</th><th>Detail / Tier</th></tr></thead><tbody>${covRows}</tbody></table>
+        <table><thead><tr><th>Domain</th><th>Source</th><th>Status</th><th>Slot</th><th>Detail</th></tr></thead><tbody>${covRows}</tbody></table>
       </div>
     </div>
 
-    <!-- BLOCK 4 -->
     <div class="card" style="margin-top:16px;">
       <div class="block-hdr">
         <div>
-          <div class="block-tag">Block 4 &bull; Cryptographic Proof (RFC 8785 JCS + Chained SHA-256 + Ed25519 RFC 8032)</div>
-          <h3>Verifiable Receipt, Offline Re-Hash &amp; License-Safe Solana Memo Anchor</h3>
+          <div class="block-tag">Cryptographic Verification (RFC 8785 JCS + Ed25519)</div>
+          <h3>Verifiable Receipt, Offline Re-Hash &amp; Solana Memo Anchor</h3>
         </div>
         <div class="row">
           <button class="primary" onclick="verifyActiveReceipt()">Verify Ed25519 &amp; Re-Hash Offline</button>
@@ -700,13 +738,6 @@ async function runClaimVerifierTest() {
     : `<div class="callout bad"><strong>REJECTED (${d.violations_count} violations detected — Deterministic Fallback Applied):</strong><ul style="margin:6px 0 0 18px;">${viols}</ul></div>`;
 }
 
-async function loadApiMatrix() {
-  const el = document.getElementById('matrixOut');
-  el.textContent = 'Querying GET /api/matrix...';
-  const r = await fetch('/api/matrix');
-  el.textContent = JSON.stringify(await r.json(), null, 2);
-}
-
 async function testMcp() {
   const el = document.getElementById('mcpOut');
   el.textContent = 'Sending JSON-RPC 2.0 tools/list to POST /api/mcp...';
@@ -744,8 +775,8 @@ def _json_response(
         [
             ("Content-Type", "application/json; charset=utf-8"),
             ("Content-Length", str(len(body))),
-            ("X-Content-Type-Options", "nosniff"),
             ("Cache-Control", "no-store"),
+            *_SEC_HEADERS,
         ],
     )
     return [body]
@@ -783,7 +814,8 @@ def create_app(agent: SolTailAgent | None = None):
                 [
                     ("Content-Type", "text/html; charset=utf-8"),
                     ("Content-Length", str(len(body))),
-                    ("X-Content-Type-Options", "nosniff"),
+                    ("Cache-Control", "no-store"),
+                    *_SEC_HEADERS,
                 ],
             )
             return [body]
@@ -799,61 +831,8 @@ def create_app(agent: SolTailAgent | None = None):
                     "attribution": COINGECKO_ATTRIBUTION,
                     "geckoterminal_attribution": GECKOTERMINAL_ATTRIBUTION,
                     "mcp_endpoint": "/api/mcp",
-                    "matrix_endpoint": "/api/matrix",
                     "bundled_snapshots_count": len(svc.list_bundled_snapshots()),
                     "known_symbols": sorted(KNOWN_SOLANA_MINTS),
-                },
-            )
-
-        if method == "GET" and path == "/api/matrix":
-            has_cg_pro = svc.coingecko.has_pro_key()
-            return _json_response(
-                start_response,
-                "200 OK",
-                {
-                    "version": "2.1.0",
-                    "attribution": COINGECKO_ATTRIBUTION,
-                    "geckoterminal_attribution": GECKOTERMINAL_ATTRIBUTION,
-                    "polyglot_stack": [
-                        {
-                            "language": "Python 3.12",
-                            "module": "src/soltail_guard/ + api/index.py",
-                            "advantage": "Deterministic Layer 2 rules engine (YAML/JSON), RFC 8785 JCS + Ed25519 receipt issuer, Claim Verifier, MCP HTTP server, CLI & Vercel Serverless deployment.",
-                        },
-                        {
-                            "language": "Go 1.22+",
-                            "module": "verifier-go/ (soltail-verify-go)",
-                            "advantage": "Zero-dependency compiled independent cross-runtime verifier (crypto/ed25519 + crypto/sha256 + RFC 8785 JCS) verifying all 25 Python-emitted snapshots in <40ms.",
-                        },
-                        {
-                            "language": "TypeScript (ES2023 / Node 22+)",
-                            "module": "sdk/ts/ (@soltail-guard/sdk)",
-                            "advantage": "Zero-dependency strict-typed SDK for Solana Agent Kit/ElizaOS, client-side Solana Memo 32B instruction builder (Phantom/Backpack safe), CoinGecko WS G5 frame builder, and MCP Stdio bridge for Claude Desktop/Cursor.",
-                        },
-                        {
-                            "language": "HTML5 / CSS3 / Vanilla ES2023 + SVG",
-                            "module": "api/index.py (4-Block Institutional UI)",
-                            "advantage": "Zero-bundle instant-render institutional dashboard with native SVG OHLCV/VWAP candlesticks and 30s offline judge replay.",
-                        },
-                    ],
-                    "interconnected_apis_count": 15,
-                    "interconnected_apis": [
-                        {"id": 1, "provider": "CoinGecko Market", "endpoint": "/simple/price?ids=solana", "status": "ACTIVE"},
-                        {"id": 2, "provider": "CoinGecko Market", "endpoint": "/coins/solana/contract/{mint}", "status": "ACTIVE"},
-                        {"id": 3, "provider": "CoinGecko Onchain", "endpoint": "/networks/solana/tokens/{mint}?include=top_pools&include_composition=true", "status": "ACTIVE"},
-                        {"id": 4, "provider": "CoinGecko Onchain", "endpoint": "/networks/solana/tokens/{mint}/info", "status": "ACTIVE"},
-                        {"id": 5, "provider": "CoinGecko Onchain", "endpoint": "/networks/solana/tokens/{mint}/top_holders", "status": "ACTIVE" if has_cg_pro else "READY_ANALYST_KEY"},
-                        {"id": 6, "provider": "CoinGecko Onchain", "endpoint": "/networks/solana/tokens/{mint}/pools", "status": "ACTIVE"},
-                        {"id": 7, "provider": "CoinGecko Onchain", "endpoint": "/networks/solana/pools/{pool}/ohlcv/hour", "status": "ACTIVE"},
-                        {"id": 8, "provider": "CoinGecko Onchain", "endpoint": "/networks/solana/pools/{pool}/trades (+ /trades/range Analyst+)", "status": "ACTIVE"},
-                        {"id": 9, "provider": "CoinGecko Onchain", "endpoint": "/networks/solana/pools/{pool}/liquidity_events (pumpswap & meteora-damm-v2 gated)", "status": "ACTIVE" if has_cg_pro else "READY_ANALYST_KEY_DEX_GATED"},
-                        {"id": 10, "provider": "CoinGecko Onchain", "endpoint": "/pools/megafilter & /networks/solana/trending_pools", "status": "ACTIVE"},
-                        {"id": 11, "provider": "CoinGecko Onchain", "endpoint": "/networks/solana/tokens/multi/{mints}", "status": "ACTIVE"},
-                        {"id": 12, "provider": "CoinGecko WebSocket G5", "endpoint": "wss://stream.coingecko.com/v1 (OnchainPoolStats, 0.1 cred/msg)", "status": "READY_ANALYST_KEY"},
-                        {"id": 13, "provider": "Solana Mainnet RPC", "endpoint": "getAccountInfo(jsonParsed, finalized) + 2nd-hop BPFLoaderUpgradeable + Squads v4 + SPL/Token-2022", "status": "ACTIVE"},
-                        {"id": 14, "provider": "Jupiter Quote API v1", "endpoint": "lite-api.jup.ag / api.jup.ag/swap/v1/quote ($500/$2.5k/$10k, maxAccounts=64)", "status": "ACTIVE"},
-                        {"id": 15, "provider": "Solana Memo Program", "endpoint": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr (ONLY 32B SHA-256 hash; zero CoinGecko data on-chain)", "status": "ACTIVE_CLIENT_READY"},
-                    ],
                 },
             )
 
@@ -923,6 +902,14 @@ def create_app(agent: SolTailAgent | None = None):
             if path == "/api/mcp":
                 return _json_response(start_response, "200 OK", svc.handle_mcp_request(data))
 
+            if path in ("/api/audit", "/api/inspect", "/api/compare", "/api/treasury", "/api/agent"):
+                if not _check_rate_limit(environ):
+                    return _json_response(
+                        start_response,
+                        "429 Too Many Requests",
+                        {"error": "Rate limit exceeded. Use offline /api/replay for unlimited deterministic verification."},
+                    )
+
             try:
                 if path == "/api/audit":
                     inc_rpc = data.get("include_solana_rpc", True)
@@ -932,11 +919,13 @@ def create_app(agent: SolTailAgent | None = None):
                     return _json_response(
                         start_response,
                         "200 OK",
-                        svc.forensic_audit_mint(
-                            data.get("mint_or_symbol"),
-                            include_solana_rpc=inc_rpc,
-                            include_jupiter=inc_jup,
-                            prev_receipt_hash=data.get("prev_receipt_hash"),
+                        _sanitize_public_audit(
+                            svc.forensic_audit_mint(
+                                data.get("mint_or_symbol"),
+                                include_solana_rpc=inc_rpc,
+                                include_jupiter=inc_jup,
+                                prev_receipt_hash=data.get("prev_receipt_hash"),
+                            )
                         ),
                     )
                 if path == "/api/replay":
@@ -1007,8 +996,12 @@ def create_app(agent: SolTailAgent | None = None):
                     )
             except ValueError as exc:
                 return _json_response(start_response, "400 Bad Request", {"error": str(exc)})
-            except DataSourceError as exc:
-                return _json_response(start_response, "502 Bad Gateway", {"error": str(exc)})
+            except DataSourceError:
+                return _json_response(
+                    start_response,
+                    "502 Bad Gateway",
+                    {"error": "Upstream market or RPC provider temporarily unavailable. Try /api/replay for offline verification."},
+                )
 
         return _json_response(start_response, "404 Not Found", {"error": f"Route {method} {path} not found."})
 
