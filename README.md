@@ -68,8 +68,24 @@ Copy `.env.example` to `.env` for local live runs (never commit keys):
 - `SOLANA_RPC_URL` *(optional)* — Custom/indexed Solana Mainnet RPC
 - `SOLTAIL_SIGNING_SEED_HEX` *(optional)* — 32-byte hex seed for persistent Ed25519 signing
 
+## Screenshots
+
+### 1. Deterministic 4-State Forensic Audit & Regulated Context (PYUSD)
+![SolTail Guard Forensic Audit Overview](docs/screenshots/01_soltail_overview.png)
+
+### 2. Offline Replay Vault (25 Frozen Solana Mainnet Snapshots)
+![SolTail Guard Offline Replay Vault](docs/screenshots/02_soltail_replay_vault.png)
+
+### 3. Natural-Language Agent Console, Adversarial Claim Verifier & MCP JSON-RPC 2.0
+![SolTail Guard Agent Console and MCP](docs/screenshots/03_soltail_agent_mcp.png)
+
+---
+
 ## Built Since December 1, 2026
 
-Engineered from scratch for the **Superteam × CoinGecko Long Tail Hackathon** (Dec 2026).
+Engineered from scratch for the **Superteam x CoinGecko Long Tail Hackathon** (Dec 2026):
+- Layer 1/2 deterministic Solana SPL & Token-2022 audit engine (`src/soltail_guard/`) with versioned exclusion registry, Jupiter Quote depth probes, and 4-state safety taxonomy.
+- Layer 3 cross-runtime `RFC 8785 JCS + SHA-256 + Ed25519` verifiable receipts across Python, Go (`verifier-go/`), and TypeScript (`sdk/ts/`) with 25 frozen Solana Mainnet snapshots.
+- Layer 4 Claim Verifier rejecting ungrounded numbers/claims, live MCP endpoint (`POST /api/mcp`), and Vercel UI (`https://soltail-guard.vercel.app`).
 
 *Disclaimer: Technical due-diligence telemetry only. Not financial, legal, or investment advice.*
