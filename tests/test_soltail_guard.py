@@ -414,3 +414,17 @@ def test_wsgi_routes_and_mcp_v2_offline() -> None:
     assert st == 200
     mcp_out = call["result"]["content"][0]["json"]
     assert mcp_out["bit_for_bit_match"] is True
+
+
+if __name__ == "__main__":
+    import inspect
+    current_module = sys.modules[__name__]
+    test_funcs = [
+        obj for name, obj in inspect.getmembers(current_module, inspect.isfunction)
+        if name.startswith("test_")
+    ]
+    print(f"Running {len(test_funcs)} deterministic SolTail Guard tests...")
+    for func in test_funcs:
+        func()
+        print(f"  [PASS] {func.__name__}")
+    print(f"All {len(test_funcs)} tests PASSED successfully.")
