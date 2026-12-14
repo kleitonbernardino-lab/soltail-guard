@@ -771,9 +771,15 @@ class SolTailAgent:
 
     def handle_mcp_request(self, rpc_body: dict[str, Any]) -> dict[str, Any]:
         """Handle Model Context Protocol (MCP) JSON-RPC 2.0 v2 requests (`initialize`, `tools/list`, `tools/call`)."""
+        if not isinstance(rpc_body, dict):
+            return {
+                "jsonrpc": "2.0",
+                "id": None,
+                "error": {"code": -32600, "message": "Invalid Request: body must be a JSON object."},
+            }
         req_id = rpc_body.get("id")
         method = rpc_body.get("method")
-        params = rpc_body.get("params") or {}
+        params = rpc_body.get("params") if rpc_body.get("params") is not None else {}
 
         if method == "initialize":
             return {
@@ -792,9 +798,17 @@ class SolTailAgent:
                 "result": {"tools": TOOL_SCHEMAS},
             }
         if method == "tools/call":
-            name = params.get("name")
-            args = params.get("arguments") or {}
             try:
+                if not isinstance(params, dict):
+                    raise TypeError("MCP params must be a JSON object.")
+                name = params.get("name")
+                raw_args = params.get("arguments")
+                if raw_args is None:
+                    args: dict[str, Any] = {}
+                elif not isinstance(raw_args, dict):
+                    raise TypeError("MCP tool arguments must be a JSON object.")
+                else:
+                    args = raw_args
                 if name in ("forensic_audit_mint", "inspect_solana_token"):
                     out = self.forensic_audit_mint(
                         args.get("mint_or_symbol", ""),
@@ -831,7 +845,7 @@ class SolTailAgent:
                     "id": req_id,
                     "result": {"content": [{"type": "json", "json": out}]},
                 }
-            except (ValueError, DataSourceError) as exc:
+            except (ValueError, TypeError, AttributeError, DataSourceError) as exc:
                 return {
                     "jsonrpc": "2.0",
                     "id": req_id,
