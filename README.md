@@ -1,4 +1,7 @@
-# SolTail Guard `v2.1`
+# SolTail Guard `v2.1.0`
+
+[![CI](https://github.com/kleitonbernardino-lab/soltail-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/kleitonbernardino-lab/soltail-guard/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Deterministic Solana Long-Tail Token Forensics, Verifiable Cross-Runtime Receipts (`Python + Go + TypeScript`), and MCP AI Agent**
 
@@ -20,6 +23,8 @@
 ---
 
 ## 30-Second Offline Judge Verification (Zero API Keys Needed)
+
+Prerequisites: Python ≥ 3.11, Go ≥ 1.22, Node ≥ 22.
 
 ```bash
 git clone https://github.com/kleitonbernardino-lab/soltail-guard.git
@@ -89,3 +94,7 @@ Engineered from scratch for the **Superteam x CoinGecko Long Tail Hackathon** (D
 - Layer 4 Claim Verifier rejecting ungrounded numbers/claims, live MCP endpoint (`POST /api/mcp`), and Vercel UI (`https://soltail-guard.vercel.app`).
 
 *Disclaimer: Technical due-diligence telemetry only. Not financial, legal, or investment advice.*
+
+## License
+
+MIT License. See [LICENSE](LICENSE) for details.

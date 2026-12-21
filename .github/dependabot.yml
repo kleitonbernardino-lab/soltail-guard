@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+  - package-ecosystem: "npm"
+    directory: "/sdk/ts"
+    schedule:
+      interval: "monthly"
+  - package-ecosystem: "gomod"
+    directory: "/verifier-go"
+    schedule:
+      interval: "monthly"

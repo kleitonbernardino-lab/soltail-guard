@@ -1,4 +1,4 @@
-"""CLI entrypoint for SolTail Guard v2.0.0 (audit, replay, verify-receipt, compare, treasury, tools)."""
+"""CLI entrypoint for SolTail Guard v2.1.0 (audit, replay, verify-receipt, compare, treasury, tools)."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from soltail_guard.agent import TOOL_SCHEMAS, SolTailAgent
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="soltail-guard",
-        description="SolTail Guard v2.0.0 — Deterministic Solana Token Forensics & Verifiable Receipts (Data by CoinGecko API).",
+        description="SolTail Guard v2.1.0 — Deterministic Solana Token Forensics & Verifiable Receipts (Data by CoinGecko API).",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 

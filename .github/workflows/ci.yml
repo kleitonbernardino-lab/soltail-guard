@@ -1,4 +1,4 @@
-name: SolTail Guard v2.1 Polyglot CI (Python + Go Cross-Verifier + TypeScript SDK)
+name: SolTail Guard v2.1.0 Polyglot CI (Python + Go Cross-Verifier + TypeScript SDK)
 
 on:
   push:
@@ -6,13 +6,16 @@ on:
   pull_request:
     branches: ["main"]
 
+permissions:
+  contents: read
+
 jobs:
   verify-python:
     name: Python 3.12 (Deterministic 25-Snapshot Replay + Ed25519 + Claim Verifier)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install package and dev dependencies
@@ -28,8 +31,8 @@ jobs:
     name: Go 1.22+ (Independent Cross-Runtime RFC 8785 JCS + Ed25519 Verifier)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version: "1.22"
       - name: Cross-verify all 25 Python-emitted snapshots in zero-dependency Go
@@ -42,8 +45,8 @@ jobs:
     name: TypeScript / Node 22+ (SDK, Solana Memo 32B Builder & WS G5 Frame Tests)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: Run native Node.js TypeScript SDK test suite

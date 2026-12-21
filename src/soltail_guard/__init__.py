@@ -1,4 +1,4 @@
-"""SolTail Guard v2.0.0 — Deterministic Solana Long-Tail Token Forensics & Verifiable AI Agent."""
+"""SolTail Guard v2.1.0 — Deterministic Solana Long-Tail Token Forensics & Verifiable AI Agent."""
 
 __version__ = "2.1.0"
 

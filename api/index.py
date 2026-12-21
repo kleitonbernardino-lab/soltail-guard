@@ -1,4 +1,4 @@
-"""Serverless WSGI API, MCP JSON-RPC 2.0 v2 server, and 4-block institutional UI for SolTail Guard v2.0.0."""
+"""Serverless WSGI API, MCP JSON-RPC 2.0 v2 server, and 4-block institutional UI for SolTail Guard v2.1.0."""
 
 from __future__ import annotations
 
