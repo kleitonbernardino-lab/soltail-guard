@@ -372,7 +372,7 @@ def test_wsgi_routes_and_mcp_v2_offline() -> None:
 
     st, health = _wsgi_call(app, "GET", "/api/health")
     assert st == 200
-    assert health["version"] == "2.1.0"
+    assert health["version"] == "2.1.2"
     assert health["bundled_snapshots_count"] >= 20
 
     # Stealth / anti-recon check: internal matrix endpoint must NOT be publicly exposed

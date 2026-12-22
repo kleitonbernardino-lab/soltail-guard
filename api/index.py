@@ -1,4 +1,4 @@
-"""Serverless WSGI API, MCP JSON-RPC 2.0 v2 server, and 4-block institutional UI for SolTail Guard v2.1.0."""
+"""Serverless WSGI API, MCP JSON-RPC 2.0 v2 server, and 4-block institutional UI for SolTail Guard v2.1.2."""
 
 from __future__ import annotations
 
@@ -830,7 +830,7 @@ def create_app(agent: SolTailAgent | None = None):
                 {
                     "status": "ok",
                     "service": "soltail-guard",
-                    "version": "2.1.0",
+                    "version": "2.1.2",
                     "attribution": COINGECKO_ATTRIBUTION,
                     "geckoterminal_attribution": GECKOTERMINAL_ATTRIBUTION,
                     "mcp_endpoint": "/api/mcp",

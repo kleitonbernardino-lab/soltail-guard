@@ -1,5 +1,5 @@
 /**
- * Strict TypeScript domain contracts for SolTail Guard v2.1.0.
+ * Strict TypeScript domain contracts for SolTail Guard v2.1.2.
  * Zero external dependencies — compatible with Node 22+, Bun, Deno, and browser wallets.
  */
 

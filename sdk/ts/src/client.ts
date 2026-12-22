@@ -1,5 +1,5 @@
 /**
- * SolTail Guard v2.1.0 TypeScript Client & Solana Memo 32B Instruction Builder.
+ * SolTail Guard v2.1.2 TypeScript Client & Solana Memo 32B Instruction Builder.
  * Ready for Solana Agent Kit, ElizaOS, Phantom/Backpack wallets, and MCP clients.
  */
 

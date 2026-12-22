@@ -1,4 +1,4 @@
-name: SolTail Guard v2.1.0 Polyglot CI (Python + Go Cross-Verifier + TypeScript SDK)
+name: SolTail Guard v2.1.2 Polyglot CI (Python + Go Cross-Verifier + TypeScript SDK)
 
 on:
   push:
