@@ -17,7 +17,7 @@
 
 - **Deterministic 4-State Assessment:** Every audit classifies evidence into `OBSERVED_RISK`, `NO_SIGNAL_IN_WINDOW`, `INSUFFICIENT_DATA`, or `NOT_EVALUATED`, surfacing incomplete coverage transparently and separating technical token posture (`CUSTODIAL`, `HALTABLE`, `MUTABLE`, `OPACO`, `BENIGN`) from regulated issuer context (e.g., PYUSD / Paxos).
 - **Verifiable Cryptographic Receipts (`RFC 8785 JCS + Ed25519`):** Inputs, policies, exclusion registries, and deterministic outputs are canonicalized, hashed (`SHA-256`), and signed (`Ed25519`), enabling 100% offline bit-for-bit replay.
-- **Cross-Runtime Verification (`Python + Go + TypeScript`):** Python drives the deterministic rules engine, CLI, serverless API, and MCP server; a zero-dependency Go binary (`verifier-go/`) independently re-verifies all 25 bundled mainnet snapshots in `<40ms`; a zero-dependency TypeScript SDK (`sdk/ts/`) provides typed agent integration, MCP stdio bridging, and client-side Solana Memo anchoring.
+- **Cross-Runtime Verification (`Python + Go + TypeScript`):** Python drives the deterministic rules engine, CLI, serverless API, and MCP server; a zero-dependency Go binary (`verifier-go/`) independently re-verifies all 25 bundled mainnet snapshots in `<40ms` (in-memory Go benchmark on standard 6-core x86_64 host, `go test -v ./...`); a zero-dependency TypeScript SDK (`sdk/ts/`) provides typed agent integration, MCP stdio bridging, and client-side Solana Memo anchoring.
 - **Claim Verifier:** Deterministically validates numeric figures, rule IDs, and coverage invariants against finalized JSON before surfacing summaries.
 
 ---
@@ -37,7 +37,7 @@ python -m pytest -v -W error
 # 2. Offline CLI replay on real frozen PYUSD Token-2022 snapshot
 soltail-guard replay --snapshot snapshots/pyusd_regulated_t22.json
 
-# 3. Independent Go cross-runtime cryptographic verification (<40ms)
+# 3. Independent Go cross-runtime cryptographic verification (<40ms in-memory Go benchmark on x86_64 host)
 cd verifier-go && go test -v ./... && cd ..
 
 # 4. TypeScript SDK & Solana Memo compliance tests
